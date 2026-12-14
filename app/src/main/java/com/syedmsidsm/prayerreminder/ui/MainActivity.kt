@@ -1,10 +1,8 @@
 package com.syedmsidsm.prayerreminder.ui
 
 import android.graphics.Color.TRANSPARENT
-import android.Manifest
 import android.content.Intent
 import android.net.Uri
-import android.os.Build
 import android.os.Bundle
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
@@ -20,7 +18,6 @@ import com.syedmsidsm.prayerreminder.ui.importing.TimetablesScreen
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.CalendarMonth
@@ -34,11 +31,15 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import com.syedmsidsm.prayerreminder.remind.Scheduler
+import com.syedmsidsm.prayerreminder.ui.settings.SettingsPage
+import com.syedmsidsm.prayerreminder.ui.settings.SettingsScreen
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
@@ -68,17 +69,22 @@ class MainActivity : AppCompatActivity() {
         installSplashScreen()
         super.onCreate(savedInstanceState)
         val store = (application as SaffApp).store
-        // Onboarding (phase 5) will explain this first; without it no reminder can show.
-        if (savedInstanceState == null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 0)
-        }
         if (savedInstanceState == null) takeShared(intent)
         // Light status icons while the Night opening shows.
         enableEdgeToEdge(statusBarStyle = SystemBarStyle.dark(TRANSPARENT))
         setContent {
             SaffTheme {
                 var opened by rememberSaveable { mutableStateOf(false) }
-                if (opened) App(store) else Opening(onDone = { opened = true })
+                var ownTimetable by rememberSaveable { mutableStateOf(false) }
+                val stored by store.state.collectAsStateWithLifecycle()
+                when {
+                    !opened -> Opening(onDone = { opened = true })
+                    !stored.settings.onboarded -> {
+                        LaunchedEffect(Unit) { enableEdgeToEdge() }
+                        Onboarding(store) { ownTimetable = it }
+                    }
+                    else -> App(store, ownTimetable)
+                }
             }
         }
     }
@@ -102,8 +108,14 @@ class MainActivity : AppCompatActivity() {
     }
 
     @Composable
-    private fun App(store: Store) {
-        var tab by rememberSaveable { mutableStateOf(Tab.TODAY) }
+    private fun App(store: Store, ownTimetable: Boolean) {
+        var tab by rememberSaveable { mutableStateOf(if (ownTimetable) Tab.TIMETABLES else Tab.TODAY) }
+        var page by rememberSaveable { mutableStateOf(SettingsPage.MENU) }
+        var missed by remember { mutableStateOf(false) }
+        LifecycleResumeEffect(Unit) {
+            missed = Scheduler.missedRecently(this@MainActivity)
+            onPauseOrDispose {}
+        }
         val stored by store.state.collectAsStateWithLifecycle()
         val lifecycle = LocalLifecycleOwner.current.lifecycle
         // Ticks only while the screen is visible.
@@ -118,7 +130,7 @@ class MainActivity : AppCompatActivity() {
         val home = homeState(now, stored, ZoneId.systemDefault())
         val adding = importing.step != Step.CLOSED
         // Tables and forms read best on the plain background; the sky is Home's.
-        val plain = adding || tab == Tab.TIMETABLES
+        val plain = adding || tab != Tab.TODAY
         val dark = isSystemInDarkTheme()
         val phase = if (tab == Tab.TODAY) home?.phase ?: SkyPhase.NIGHT else SkyPhase.NIGHT
 
@@ -157,13 +169,19 @@ class MainActivity : AppCompatActivity() {
             }
         ) { padding ->
             if (tab == Tab.TODAY && home != null) {
-                HomeScreen(home, now, onPlace = { tab = Tab.TIMETABLES }, modifier = Modifier.padding(padding))
+                HomeScreen(
+                    home, now, onPlace = { tab = Tab.TIMETABLES }, modifier = Modifier.padding(padding),
+                    onMissed = if (!missed) null else ({
+                        Scheduler.clearMissed(this@MainActivity)
+                        missed = false
+                        page = SettingsPage.RELIABILITY
+                        tab = Tab.SETTINGS
+                    })
+                )
             } else if (tab == Tab.TIMETABLES) {
                 Box(Modifier.padding(padding)) { TimetablesScreen(store, importing) }
             } else {
-                Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {
-                    Text(stringResource(R.string.coming_later), color = Color.White)
-                }
+                Box(Modifier.padding(padding)) { SettingsScreen(store, page) { page = it } }
             }
         }
     }

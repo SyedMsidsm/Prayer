@@ -86,7 +86,10 @@ private fun countdown(from: Instant, to: Instant): String {
 }
 
 @Composable
-fun HomeScreen(state: HomeState, now: Instant, onPlace: () -> Unit, modifier: Modifier = Modifier) {
+fun HomeScreen(
+    state: HomeState, now: Instant, onPlace: () -> Unit, modifier: Modifier = Modifier,
+    onMissed: (() -> Unit)? = null
+) {
     val colors = homeColors(state.phase)
     val locale = LocalConfiguration.current.locales[0]
     val rowFriday = (state.next?.day ?: state.todaySchedule).isFriday
@@ -94,6 +97,12 @@ fun HomeScreen(state: HomeState, now: Instant, onPlace: () -> Unit, modifier: Mo
         modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 14.dp)
     ) {
         Header(state, colors, onPlace)
+        if (onMissed != null) Card(colors, Modifier.padding(top = 12.dp).clickable(onClick = onMissed)) {
+            Text(
+                stringResource(R.string.banner_missed), Modifier.padding(vertical = 8.dp),
+                color = colors.text, fontSize = 13.sp, fontWeight = FontWeight.Bold
+            )
+        }
 
         Spacer(Modifier.height(16.dp))
         Text(

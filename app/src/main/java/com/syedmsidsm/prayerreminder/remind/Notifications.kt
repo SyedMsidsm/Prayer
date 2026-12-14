@@ -11,7 +11,9 @@ import android.media.AudioManager
 import android.media.RingtoneManager
 import android.net.Uri
 import androidx.core.app.NotificationCompat
+import androidx.core.content.ContextCompat
 import com.syedmsidsm.prayerreminder.R
+import com.syedmsidsm.prayerreminder.SaffApp
 import com.syedmsidsm.prayerreminder.core.Event
 import com.syedmsidsm.prayerreminder.core.Kind
 import com.syedmsidsm.prayerreminder.core.Prayer
@@ -33,7 +35,7 @@ object Notifications {
     fun deliver(context: Context, event: Event) {
         val late = Instant.now().epochSecond - event.fireAt
         if (late > DROP_AFTER) return
-        val voice = VoiceSettings()
+        val voice = (context.applicationContext as SaffApp).store.state.value.settings.voice
         val audio = context.getSystemService(AudioManager::class.java)
         val inCall = audio.mode == AudioManager.MODE_IN_CALL || audio.mode == AudioManager.MODE_IN_COMMUNICATION
         val wantsVoice = late <= NO_SOUND_AFTER && clips(event, voice).isNotEmpty()
@@ -66,7 +68,9 @@ object Notifications {
 
     fun cancel(context: Context, id: Int) = context.getSystemService(NotificationManager::class.java).cancel(id)
 
-    fun build(context: Context, event: Event, channel: String, playing: Boolean = false): Notification {
+    fun build(base: Context, event: Event, channel: String, playing: Boolean = false): Notification {
+        // Before Android 13 only activities get the app's language by themselves.
+        val context = ContextCompat.getContextForLanguage(base)
         createChannels(context)
         fun time(text: String?): String {
             val t = text?.let(LocalTime::parse) ?: return ""
@@ -78,6 +82,8 @@ object Notifications {
         val minutes = context.resources.getQuantityString(R.plurals.minutes_long, event.minutes, event.minutes)
         val both = context.getString(R.string.notif_azan_jamaat, time(event.azan), time(event.jamaat))
         val (title, text) = when {
+            event.kind == Kind.TEST ->
+                context.getString(R.string.test_title) to context.getString(R.string.test_text)
             event.kind == Kind.ENDING -> {
                 val days = if (event.daysLeft == 0) context.getString(R.string.today_word)
                 else context.resources.getQuantityString(R.plurals.in_days, event.daysLeft, event.daysLeft)

@@ -10,7 +10,7 @@ private const val MERGE_SECONDS = 120L
 private const val SECOND_SLOT = 100_000_000
 
 /** The order matters: a later reminder of the same prayer replaces the earlier ones on screen. */
-enum class Kind { BEFORE_AZAN, AT_AZAN, BEFORE_JAMAAT, PHASE, ENDING, MIDNIGHT }
+enum class Kind { BEFORE_AZAN, AT_AZAN, BEFORE_JAMAAT, PHASE, ENDING, MIDNIGHT, TEST }
 
 /** A second-place azan that fell within two minutes of a main reminder. */
 @Serializable
@@ -36,10 +36,11 @@ data class Event(
     val also: Also? = null
 ) {
     /** Heard or seen by the user, as opposed to a silent refresh. */
-    val isReminder get() = kind == Kind.BEFORE_AZAN || kind == Kind.AT_AZAN || kind == Kind.BEFORE_JAMAAT
+    val isReminder get() = kind == Kind.BEFORE_AZAN || kind == Kind.AT_AZAN || kind == Kind.BEFORE_JAMAAT || kind == Kind.TEST
 }
 
-/** Reminder timings. Settings edits these from phase 5; until then the old app's defaults apply. */
+/** Reminder timings, global: they follow whichever place is Main. */
+@Serializable
 data class ReminderSettings(
     val beforeAzan: Set<Int> = setOf(10),
     val jumuahBeforeAzan: Set<Int> = setOf(30),

@@ -170,9 +170,9 @@ fun buildDays(table: ScanTable, roles: List<ColumnRole>, firstDate: LocalDate): 
 
 **Owner tries:** a fresh install from the start, in Urdu.
 
-- [ ] **5.1** `data/Settings.kt` + Settings screens: reminders, voice, sound, language (global); jamaat rules (per place). Tests: port `SettingsRepositoryTest`; jamaat change on one place leaves the other.
-- [ ] **5.2** Onboarding, including "choose your timetable" (official Bhatkal or your own). The "Get new months automatically?" step is added in Phase 7.
-- [ ] **5.3** Reliability checklist, OEM steps, 60 s test reminder through the real path (S §12).
+- [x] **5.1** `data/Settings.kt` (a JSON file in `Store`, so a change replans the alarms) + Settings screens: reminders, voice, sound, language (global); jamaat rules (per place). Tests: port `SettingsRepositoryTest`; jamaat change on one place leaves the other.
+- [x] **5.2** Onboarding, including "choose your timetable" (official Bhatkal or your own). The "Get new months automatically?" step is added in Phase 7.
+- [x] **5.3** Reliability checklist, OEM steps, 60 s test reminder through the real path (S §12).
 
 ## Phase 6: Widgets
 

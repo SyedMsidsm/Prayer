@@ -13,6 +13,7 @@ import android.media.MediaPlayer
 import android.os.IBinder
 import android.util.Log
 import androidx.core.content.ContextCompat
+import com.syedmsidsm.prayerreminder.SaffApp
 import com.syedmsidsm.prayerreminder.core.Event
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -60,7 +61,7 @@ class VoiceService : Service() {
         startForeground(event.code, Notifications.build(this, event, Notifications.VOICE, playing = true))
         Notifications.clearEarlier(this, event.code)
 
-        val voice = VoiceSettings()
+        val voice = (application as SaffApp).store.state.value.settings.voice
         waiting++
         scope.launch {
             queue.withLock { play(clips(event, voice)) }

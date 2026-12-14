@@ -8,6 +8,7 @@ import android.os.Build
 import androidx.core.content.edit
 import com.syedmsidsm.prayerreminder.SaffApp
 import com.syedmsidsm.prayerreminder.core.Event
+import com.syedmsidsm.prayerreminder.core.Kind
 import com.syedmsidsm.prayerreminder.core.Place
 import com.syedmsidsm.prayerreminder.core.PlacePlan
 import com.syedmsidsm.prayerreminder.core.Prayer
@@ -29,6 +30,7 @@ import java.time.ZoneId
 
 private const val EXTRA_EVENT = "event"
 private const val WEEK = 7 * 86_400L
+private const val TEST_CODE = 43_000_000
 
 private val json = Json { ignoreUnknownKeys = true }
 private val events = ListSerializer(Event.serializer())
@@ -56,7 +58,10 @@ object Scheduler {
 
         val main = stored.main
         val next = if (main == null) emptyList() else
-            plan(now, placePlan(main, stored, now), stored.second?.let { placePlan(it, stored, now) }, muted = muted(context))
+            plan(
+                now, placePlan(main, stored, now), stored.second?.let { placePlan(it, stored, now) },
+                stored.settings.reminders, muted(context)
+            )
 
         // Anything due within five seconds is left to ring: cancelling it here would lose it.
         val cutoff = now.epochSecond + 5
@@ -104,6 +109,24 @@ object Scheduler {
         context.getSystemService(AlarmManager::class.java).cancel(ring)
         ring.cancel()
     }
+
+    /** A reminder one minute from now, set and delivered exactly as a real one is. */
+    fun test(context: Context) {
+        val store = (context.applicationContext as SaffApp).store
+        log(context, "fired").edit { remove(TEST_CODE.toString()) }
+        set(context, Event(
+            TEST_CODE, Instant.now().epochSecond + 60, Kind.TEST,
+            placeName = store.state.value.main?.name.orEmpty()
+        ))
+    }
+
+    fun testArrived(context: Context) = log(context, "fired").contains(TEST_CODE.toString())
+
+    /** True when a reminder of the last day never arrived. */
+    fun missedRecently(context: Context) =
+        log(context, "missed").all.values.any { (it as? Long ?: 0) > Instant.now().epochSecond - 86_400 }
+
+    fun clearMissed(context: Context) = log(context, "missed").edit { clear() }
 
     fun recordFired(context: Context, code: Int) = record(context, "fired", mapOf(code to Instant.now().epochSecond))
 

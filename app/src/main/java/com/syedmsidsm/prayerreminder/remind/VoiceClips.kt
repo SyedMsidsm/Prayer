@@ -4,7 +4,8 @@ import com.syedmsidsm.prayerreminder.core.Event
 import com.syedmsidsm.prayerreminder.core.Kind
 import com.syedmsidsm.prayerreminder.core.Prayer
 
-/** Voice choices. Settings edits these from phase 5; until then the old app's defaults apply. */
+/** Voice choices, global. */
+@kotlinx.serialization.Serializable
 data class VoiceSettings(
     val enabled: Boolean = true,
     val language: String = "ur",          // ur, ar, en
@@ -24,6 +25,8 @@ private val BEFORE_JAMAAT_CLIPS = setOf(2, 5, 10, 15)
 
 fun clips(event: Event, voice: VoiceSettings): List<Clip> {
     if (!voice.enabled || event.secondPlace) return emptyList()
+    // The test rings the chime through the same path as a real reminder.
+    if (event.kind == Kind.TEST) return listOf(Clip("audio/samples/chime.mp3"))
     val name = if (event.isJumuah) "jumuah" else event.prayer?.name?.lowercase() ?: return emptyList()
     val pack = "audio/voice-pack-preview/${voice.language}"
     val chime = listOfNotNull(Clip("audio/samples/chime.mp3", 250).takeIf { voice.chime })

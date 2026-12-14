@@ -14,7 +14,7 @@ private val places = ListSerializer(Place.serializer())
 
 fun decodeTimetable(text: String): Timetable = json.decodeFromString(Timetable.serializer(), text)
 
-data class Stored(val places: List<Place>, val tables: List<Timetable>) {
+data class Stored(val places: List<Place>, val tables: List<Timetable>, val settings: Settings = Settings()) {
     val main get() = places.firstOrNull { it.role == Role.MAIN }
     val second get() = places.firstOrNull { it.role == Role.SECOND }
     fun tables(placeId: String) = tables.filter { it.placeId == placeId }
@@ -24,12 +24,19 @@ data class Stored(val places: List<Place>, val tables: List<Timetable>) {
 class Store(private val dir: File) {
     private val placesFile = File(dir, "places.json")
     private val tablesDir = File(dir, "tables")
+    private val settingsFile = File(dir, "settings.json")
 
     private val _state = MutableStateFlow(load())
     val state: StateFlow<Stored> = _state
 
     fun places() = state.value.places
     fun timetables(placeId: String) = state.value.tables(placeId)
+
+    @Synchronized
+    fun saveSettings(change: (Settings) -> Settings) {
+        write(settingsFile, json.encodeToString(Settings.serializer(), change(state.value.settings)))
+        _state.value = load()
+    }
 
     @Synchronized
     fun savePlace(place: Place) {
@@ -86,6 +93,8 @@ class Store(private val dir: File) {
             .mapNotNull { runCatching { decodeTimetable(it.readText()) }.getOrNull() }
             .filter { it.days.isNotEmpty() }
             .toList()
-        return Stored(saved, tables)
+        val settings = runCatching { json.decodeFromString(Settings.serializer(), settingsFile.readText()) }
+            .getOrDefault(Settings())
+        return Stored(saved, tables, settings)
     }
 }
