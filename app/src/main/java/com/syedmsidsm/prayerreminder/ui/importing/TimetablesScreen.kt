@@ -181,6 +181,12 @@ private fun PlaceCard(store: Store, place: Place, tables: List<Timetable>, delet
                     Switch(place.secondAzan, onCheckedChange = { store.savePlace(place.copy(secondAzan = it)) })
                 }
             }
+            if (place.id == OFFICIAL_ID) {
+                Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
+                    Text(stringResource(R.string.auto_switch), Modifier.weight(1f), fontSize = 13.sp)
+                    Switch(place.autoUpdate, onCheckedChange = { store.savePlace(place.copy(autoUpdate = it)) })
+                }
+            }
             Row {
                 if (latest != null) TextButton(onClick = { send(context, latest) }) { Text(stringResource(R.string.send)) }
                 if (place.source != Source.OFFICIAL) TextButton(onClick = delete) { Text(stringResource(R.string.delete)) }

@@ -3,6 +3,7 @@ package com.syedmsidsm.prayerreminder
 import android.app.Application
 import com.syedmsidsm.prayerreminder.remind.DailyWorker
 import com.syedmsidsm.prayerreminder.remind.Scheduler
+import com.syedmsidsm.prayerreminder.sync.UpdateWorker
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -22,6 +23,7 @@ class SaffApp : Application() {
             store.state.collect { Scheduler.refresh(this@SaffApp) }
         }
         DailyWorker.enqueue(this)
+        UpdateWorker.enqueue(this)
     }
 
     /** Adds the official Bhatkal months shipped with the app; months already saved are left alone. */

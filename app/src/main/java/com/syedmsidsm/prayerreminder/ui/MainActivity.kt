@@ -84,7 +84,10 @@ class MainActivity : AppCompatActivity() {
                         LaunchedEffect(Unit) { enableEdgeToEdge() }
                         Onboarding(store) { ownTimetable = it }
                     }
-                    else -> App(store, ownTimetable)
+                    else -> {
+                        App(store, ownTimetable)
+                        UpdatePrompt(store)
+                    }
                 }
             }
         }

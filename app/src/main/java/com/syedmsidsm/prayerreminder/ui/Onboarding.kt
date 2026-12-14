@@ -29,6 +29,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.syedmsidsm.prayerreminder.R
+import com.syedmsidsm.prayerreminder.core.OFFICIAL_ID
 import com.syedmsidsm.prayerreminder.data.Store
 import com.syedmsidsm.prayerreminder.ui.settings.LANGUAGES
 import com.syedmsidsm.prayerreminder.ui.settings.ReliabilityList
@@ -63,9 +64,19 @@ fun Onboarding(store: Store, done: (ownTimetable: Boolean) -> Unit) {
                     Button(onClick = { own = false; step = 2 }, Modifier.fillMaxWidth()) {
                         Text(stringResource(R.string.add_official))
                     }
-                    OutlinedButton(onClick = { own = true; step = 2 }, Modifier.fillMaxWidth()) {
+                    OutlinedButton(onClick = { own = true; step = 3 }, Modifier.fillMaxWidth()) {
                         Text(stringResource(R.string.choose_own))
                     }
+                }
+                2 -> {
+                    fun answer(on: Boolean) {
+                        store.places().firstOrNull { it.id == OFFICIAL_ID }?.let { store.savePlace(it.copy(autoUpdate = on)) }
+                        step = 3
+                    }
+                    Title(R.string.auto_title)
+                    Text(stringResource(R.string.auto_body))
+                    Button(onClick = { answer(true) }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.auto_yes)) }
+                    OutlinedButton(onClick = { answer(false) }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.auto_no)) }
                 }
                 else -> {
                     Title(R.string.ring_title)

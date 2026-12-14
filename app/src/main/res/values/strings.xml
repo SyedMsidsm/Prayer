@@ -190,4 +190,17 @@
     <string name="widget_azan_in" formatted="false">Azan in %s</string>
     <string name="widget_jamaat_in" formatted="false">Jamaat in %s</string>
     <string name="widget_no_times">Open Saff to add a timetable</string>
+    <string name="auto_title">Get new months automatically?</string>
+    <string name="auto_body">When the next Bhatkal month is published, Saff can download it for you. It needs internet now and then.</string>
+    <string name="auto_yes">Yes, automatically</string>
+    <string name="auto_no">No, ask me first</string>
+    <string name="auto_switch">Get new months automatically</string>
+    <string name="update_channel">Updates</string>
+    <string name="update_title">Update Saff</string>
+    <string name="update_month_waiting">A new Bhatkal timetable is out. Update to get it.</string>
+    <string name="update_app_waiting">A new version of Saff is ready.</string>
+    <string name="update_month_ready">New Bhatkal timetable ready, already in use.</string>
+    <string name="update_failed">Couldn’t update. Try again later.</string>
+    <string name="update_now">Update now</string>
+    <string name="later">Later</string>
 </resources>

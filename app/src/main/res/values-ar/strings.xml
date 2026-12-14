@@ -198,4 +198,17 @@
     <string name="widget_azan_in" formatted="false">الأذان بعد %s</string>
     <string name="widget_jamaat_in" formatted="false">الإقامة بعد %s</string>
     <string name="widget_no_times">افتح صف لإضافة جدول</string>
+    <string name="auto_title">جلب الأشهر الجديدة تلقائيًا؟</string>
+    <string name="auto_body">عند نشر الشهر القادم لبهتكل، يستطيع صف تنزيله لك. يحتاج إلى الإنترنت من حين لآخر.</string>
+    <string name="auto_yes">نعم، تلقائيًا</string>
+    <string name="auto_no">لا، اسألني أولًا</string>
+    <string name="auto_switch">جلب الأشهر الجديدة تلقائيًا</string>
+    <string name="update_channel">التحديثات</string>
+    <string name="update_title">حدّث صف</string>
+    <string name="update_month_waiting">صدر جدول جديد لبهتكل. حدّث للحصول عليه.</string>
+    <string name="update_app_waiting">إصدار جديد من صف جاهز.</string>
+    <string name="update_month_ready">جدول بهتكل الجديد جاهز ويُستخدم الآن.</string>
+    <string name="update_failed">تعذّر التحديث. حاول لاحقًا.</string>
+    <string name="update_now">حدّث الآن</string>
+    <string name="later">لاحقًا</string>
 </resources>

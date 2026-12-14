@@ -190,4 +190,17 @@
     <string name="widget_azan_in" formatted="false">اذان %s میں</string>
     <string name="widget_jamaat_in" formatted="false">جماعت %s میں</string>
     <string name="widget_no_times">ٹائم ٹیبل کے لیے صف کھولیں</string>
+    <string name="auto_title">نئے مہینے خود بخود لیں؟</string>
+    <string name="auto_body">جب بھٹکل کا اگلا مہینہ شائع ہو تو صف اسے خود ڈاؤن لوڈ کر سکتا ہے۔ کبھی کبھار انٹرنیٹ درکار ہوگا۔</string>
+    <string name="auto_yes">جی ہاں، خود بخود</string>
+    <string name="auto_no">نہیں، پہلے پوچھیں</string>
+    <string name="auto_switch">نئے مہینے خود بخود لیں</string>
+    <string name="update_channel">اپڈیٹس</string>
+    <string name="update_title">صف کو اپڈیٹ کریں</string>
+    <string name="update_month_waiting">بھٹکل کا نیا ٹائم ٹیبل آ گیا ہے۔ لینے کے لیے اپڈیٹ کریں۔</string>
+    <string name="update_app_waiting">صف کا نیا ورژن تیار ہے۔</string>
+    <string name="update_month_ready">بھٹکل کا نیا ٹائم ٹیبل تیار ہے اور استعمال میں ہے۔</string>
+    <string name="update_failed">اپڈیٹ نہیں ہو سکا۔ بعد میں کوشش کریں۔</string>
+    <string name="update_now">ابھی اپڈیٹ کریں</string>
+    <string name="later">بعد میں</string>
 </resources>

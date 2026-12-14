@@ -187,15 +187,17 @@ Built with plain `RemoteViews` in one `widget/Widgets.kt`, not Glance: its `Chro
 
 **Owner tries:** publish a month, watch the phone pick it up.
 
-- [ ] **7.1** With OK: public repo `SyedMsidsm/saff-timetables`: `index.json` = `{"places":[{"id":"bhatkal-official","name":"Bhatkal","timeZone":"Asia/Kolkata","tables":[{"file":"bhatkal/2026-12-10.prtt","firstDate":"2026-12-10","lastDate":"2027-01-08","revision":1}]}],"app":{"versionCode":7,"url":"…/releases"}}`. Write the owner a plain publishing guide.
-- [ ] **7.2** `sync/OfficialSync.kt`: daily WorkManager job (network, battery not low), `HttpURLConnection`, HTTPS only, size cap, same validator, `shouldReplace`, replan, "New Bhatkal timetable ready". Failures silent, retried next day. Manifest gains INTERNET. The daily job always runs; the switch only controls automatic timetable downloads.
-- [ ] **7.3 Update prompts** (owner's decision, 15 Dec 2026). `index.json` `app` gains `"urgent": true|false`. Nothing here blocks prayer times or reminders; prompts stop as soon as the person has updated.
+- [x] **7.1** With OK: public repo `SyedMsidsm/saff-timetables`: `index.json` = `{"places":[{"id":"bhatkal-official","name":"Bhatkal","timeZone":"Asia/Kolkata","tables":[{"file":"bhatkal/2026-12-10.prtt","firstDate":"2026-12-10","lastDate":"2027-01-08","revision":1}]}],"app":{"versionCode":7,"url":"…/releases"}}`. Write the owner a plain publishing guide.
+- [x] **7.2** `sync/OfficialSync.kt`: daily WorkManager job (network, battery not low), `HttpURLConnection`, HTTPS only, size cap, same validator, `shouldReplace`, replan, "New Bhatkal timetable ready". Failures silent, retried next day. Manifest gains INTERNET. The daily job always runs; the switch only controls automatic timetable downloads.
+- [x] **7.3 Update prompts** (owner's decision, 15 Dec 2026). `index.json` `app` gains `"urgent": true|false`. Nothing here blocks prayer times or reminders; prompts stop as soon as the person has updated.
   - Normal app update: popup once per app open (**Update** / **Later**), plus one silent notification a day after Dhuhr.
   - Urgent app update: notification every 3 hours (none between Isha and Fajr), popup without **Later** (still closes if the download cannot start).
   - New official timetable counts as urgent, only for people who use the Bhatkal official timetable. Switch off or download failed: same urgent prompts, **Update now** fetches it in the app. Switch on and downloaded: one "New Bhatkal timetable ready, already in use" notification, nothing repeats.
   - App **Update** opens the download link; the person taps Install.
-- [ ] Tests with a fake fetcher: new month saved; invalid, oversize or unknown-place files rejected; switch off = no timetable fetch; urgent and normal prompt times; no prompts for people not using the official timetable; "new version" note only for a higher `versionCode`.
-- [ ] Onboarding step and Timetables switch.
+- [x] Tests with a fake fetcher: new month saved; invalid, oversize or unknown-place files rejected; switch off = no timetable fetch; urgent and normal prompt times; no prompts for people not using the official timetable; "new version" note only for a higher `versionCode`.
+- [x] Onboarding step and Timetables switch.
+
+Built: one `sync/UpdateWorker` job every 3 hours (battery not low, no network condition, so waiting prompts also repeat offline) instead of a daily one. ML Kit's log sender is removed from the manifest so that adding `INTERNET` sends nothing to Google. The publishing script and guide are in the `saff-timetables` repository. Not tried: a real new month arriving (none is published yet).
 
 ## Phase 8: Polish and release
 
