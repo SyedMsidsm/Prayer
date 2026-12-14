@@ -74,12 +74,12 @@ enum class Role { MAIN, SECOND, HIDDEN }
 
 **Owner sees:** a new app called Saff with the new icon and opening animation. The old app stays installable from `main`.
 
-- [ ] **0.1 Save today's work.** With the owner's OK: commit the 5 bug fixes, `design/`, `docs/`, `test-fixtures/saff/` to `main`; then `git switch -c saff`. Check `git status` is clean. Verify first: `./gradlew testDebugUnitTest assembleDebug` PASS (the fixes include the test that keeps CI red today).
-- [ ] **0.2 Release key.** Owner runs `keytool -genkeypair` (alias `saff`, RSA 4096, 10000 days) in a folder outside the repo, chooses the password themselves, backs the file up in two places, then adds `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD` with `gh secret set`. Give exact commands.
+- [x] **0.1 Save today's work.** With the owner's OK: commit the 5 bug fixes, `design/`, `docs/`, `test-fixtures/saff/` to `main`; then `git switch -c saff`. Check `git status` is clean. Verify first: `./gradlew testDebugUnitTest assembleDebug` PASS (the fixes include the test that keeps CI red today).
+- [ ] **0.2 Release key.** Owner runs `keytool -genkeypair` (alias `saff`, RSA 4096, 10000 days) in a folder outside the repo, chooses the password themselves, backs the file up in two places, then adds `KEYSTORE_BASE64` and `KEYSTORE_PASSWORD` with `gh secret set` (alias is fixed, PKCS12 uses one password). Give exact commands.
   - `app/build.gradle.kts`: release signing reads those env vars; when absent the release APK is unsigned (never debug-signed). `.gitignore` gains `*.jks`, `*.keystore`, `keystore.properties`.
   - `.github/workflows/ci.yml`: decode the key when the secret exists; publish **only** the signed release APK on `v*` tags.
 - [ ] **0.3 Saff shell.** Remove old `app/src/main` sources and resources not being reused (they live on `main`); delete stale `android-resources/` references. New: `ui/MainActivity.kt`, `ui/theme/{Color,Theme,Type}.kt`, adaptive + themed icon and `ic_stat_saff` converted from the kit SVGs, `app_name` = "Saff" / "صف", `ui/Opening.kt` (baseline draws right to left, Dawn dot rises; skipped when animations are off).
-  - Test `OpeningTest`/`ThemeTest` not needed; the check is build + phone.
+  - No unit tests in this phase; the check is build + emulator + phone.
   - Run `./gradlew testDebugUnitTest assembleDebug assembleRelease` → PASS. With OK: push `saff`, open a draft PR so CI runs → green.
 
 ## Phase 1: Model, today's times, Home
