@@ -22,6 +22,7 @@
     <string name="duration_join">%1$s %2$s</string>
     <plurals name="hours"><item quantity="one">%d گھنٹہ</item><item quantity="other">%d گھنٹے</item></plurals>
     <plurals name="minutes"><item quantity="one">%d منٹ</item><item quantity="other">%d منٹ</item></plurals>
+    <plurals name="days"><item quantity="one">%d دن</item><item quantity="other">%d دن</item></plurals>
     <string name="min_short">%d منٹ</string>
     <string name="hijri_suffix">ہجری</string>
     <string name="timetable_line">نظام الاوقات: %1$s · %2$s تک</string>

@@ -53,8 +53,10 @@ class WidgetTest {
     @Test
     fun testPlaceLocalization() {
         assertEquals("Bhatkal", WidgetStateBuilder.getLocalizedPlace("Bhatkal", "en"))
-        assertEquals("بهتكل", WidgetStateBuilder.getLocalizedPlace("Bhatkal", "ar"))
+        // Arabic spelling matches the one used in SettingsScreen ("باتكال، كارناتاكا").
+        assertEquals("باتكال", WidgetStateBuilder.getLocalizedPlace("Bhatkal", "ar"))
         assertEquals("بھٹکل", WidgetStateBuilder.getLocalizedPlace("Bhatkal", "ur"))
+        assertEquals("باتكال", WidgetStateBuilder.getLocalizedPlace("Bhatkal, Karnataka", "ar"))
 
         assertEquals("Mangalore", WidgetStateBuilder.getLocalizedPlace("Mangalore", "en"))
     }

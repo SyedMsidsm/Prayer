@@ -15,7 +15,15 @@ class SystemEventsReceiver : BroadcastReceiver() {
             Intent.ACTION_TIME_CHANGED,
             Intent.ACTION_TIMEZONE_CHANGED,
             AlarmManager.ACTION_SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED -> {
-                AppRefresher.refreshAll(context, action)
+                // Keep the broadcast alive until alarms are rescheduled; otherwise the process
+                // may be killed right after onReceive() returns (e.g. at boot) and no alarms get set.
+                val pendingResult = goAsync()
+                val job = AppRefresher.refreshAll(context, action)
+                if (job == null) {
+                    pendingResult.finish()
+                } else {
+                    job.invokeOnCompletion { pendingResult.finish() }
+                }
             }
         }
     }

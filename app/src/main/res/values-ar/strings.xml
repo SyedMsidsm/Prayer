@@ -22,6 +22,7 @@
     <string name="duration_join">%1$s و%2$s</string>
     <plurals name="hours"><item quantity="zero">%d ساعة</item><item quantity="one">ساعة</item><item quantity="two">ساعتين</item><item quantity="few">%d ساعات</item><item quantity="many">%d ساعة</item><item quantity="other">%d ساعة</item></plurals>
     <plurals name="minutes"><item quantity="zero">%d دقيقة</item><item quantity="one">دقيقة</item><item quantity="two">دقيقتين</item><item quantity="few">%d دقائق</item><item quantity="many">%d دقيقة</item><item quantity="other">%d دقيقة</item></plurals>
+    <plurals name="days"><item quantity="zero">%d يوم</item><item quantity="one">يوم واحد</item><item quantity="two">يومين</item><item quantity="few">%d أيام</item><item quantity="many">%d يومًا</item><item quantity="other">%d يوم</item></plurals>
     <string name="min_short">%d د</string>
     <string name="hijri_suffix">هـ</string>
     <string name="timetable_line">جدول %1$s · حتى %2$s</string>

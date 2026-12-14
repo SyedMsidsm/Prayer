@@ -11,3 +11,6 @@ captures/
 *.apk
 *.aab
 .kotlin/
+
+# Design mockup sessions
+.superpowers/

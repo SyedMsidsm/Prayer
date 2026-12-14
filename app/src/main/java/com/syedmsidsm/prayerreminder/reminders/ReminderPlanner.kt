@@ -42,17 +42,28 @@ data class ReminderSettingsSnapshot(
 class ReminderPlanner {
 
     companion object {
+        /**
+         * Unique deterministic request code (also used as the notification id):
+         * dayOfYear * 100_000 + prayer ordinal * 10_000 + kind ordinal * 1_000 + offset (0..999).
+         * Each field has its own decimal band, so different offsets/kinds/prayers never collide
+         * (custom offsets are limited to 3 digits in the UI). Max value ~36.7M fits in Int.
+         */
         fun calculateCode(date: LocalDate, prayer: Prayer, kind: ReminderKind, offsetMinutes: Int = 0): Int {
-            // Unique deterministic integer code: Day of year * 10000 + prayer ordinal * 100 + kind ordinal * 20 + offset
-            return (date.dayOfYear * 10000) + (prayer.ordinal * 100) + (kind.ordinal * 20) + (offsetMinutes % 20)
+            return calculateCodeGroup(date, prayer, kind) * 1_000 + offsetMinutes.coerceIn(0, 999)
         }
 
+        /** Identifies (day, prayer, kind) regardless of offset: equals `calculateCode(...) / 1000`. */
+        fun calculateCodeGroup(date: LocalDate, prayer: Prayer, kind: ReminderKind): Int {
+            return date.dayOfYear * 100 + prayer.ordinal * 10 + kind.ordinal
+        }
+
+        // Special codes live above the prayer-code range (max 36_657_999) so they can never collide.
         fun calculateTableExpiringCode(date: LocalDate): Int {
-            return 900000 + date.dayOfYear
+            return 41_000_000 + date.dayOfYear
         }
 
         fun calculateMidnightCode(date: LocalDate): Int {
-            return 800000 + date.dayOfYear
+            return 40_000_000 + date.dayOfYear
         }
 
         const val TEST_REMINDER_CODE = 777777

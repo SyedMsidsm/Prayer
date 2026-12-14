@@ -201,8 +201,8 @@ class NotificationHelper(private val context: Context) {
             }
             ReminderKind.TABLE_EXPIRING -> {
                 val t = context.getString(R.string.notif_new_timetable_title)
-                val daysStr = context.resources.getQuantityString(R.plurals.minutes, event.daysUntilExpiry, event.daysUntilExpiry)
-                val body = context.getString(R.string.notif_new_timetable_text, event.tableMonthName ?: "", "$event.daysUntilExpiry days")
+                val daysStr = context.resources.getQuantityString(R.plurals.days, event.daysUntilExpiry, event.daysUntilExpiry)
+                val body = context.getString(R.string.notif_new_timetable_text, event.tableMonthName ?: "", daysStr)
                 Pair(t, body)
             }
             ReminderKind.TEST -> {
@@ -231,8 +231,8 @@ class NotificationHelper(private val context: Context) {
         event.prayer?.let { p ->
             when (event.kind) {
                 ReminderKind.AT_AZAN -> {
-                    val beforeAzanCode = ReminderPlanner.calculateCode(date, p, ReminderKind.BEFORE_AZAN)
-                    cancel(beforeAzanCode)
+                    // BEFORE_AZAN reminders carry their offset in the id, so cancel every one of them.
+                    cancelGroup(ReminderPlanner.calculateCodeGroup(date, p, ReminderKind.BEFORE_AZAN))
                 }
                 ReminderKind.BEFORE_JAMAAT -> {
                     val atAzanCode = ReminderPlanner.calculateCode(date, p, ReminderKind.AT_AZAN)
@@ -281,6 +281,15 @@ class NotificationHelper(private val context: Context) {
 
     fun cancel(notificationId: Int) {
         notificationManager.cancel(notificationId)
+    }
+
+    /** Cancels every active notification whose id belongs to the given (day, prayer, kind) group. */
+    private fun cancelGroup(codeGroup: Int) {
+        runCatching {
+            notificationManager.activeNotifications
+                .filter { it.id / 1_000 == codeGroup }
+                .forEach { notificationManager.cancel(it.tag, it.id) }
+        }
     }
 
     private fun getPrayerName(prayer: Prayer): String {

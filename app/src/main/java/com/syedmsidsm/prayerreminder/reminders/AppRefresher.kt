@@ -4,6 +4,7 @@ import android.content.Context
 import com.syedmsidsm.prayerreminder.PrayerReminderApp
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import java.time.LocalDate
@@ -11,11 +12,12 @@ import java.time.ZonedDateTime
 
 object AppRefresher {
 
-    fun refreshAll(context: Context, reason: String) {
-        val app = context.applicationContext as? PrayerReminderApp ?: return
+    /** Re-plans alarms and refreshes widgets. Returns the running job so callers (receivers) can await it. */
+    fun refreshAll(context: Context, reason: String): Job? {
+        val app = context.applicationContext as? PrayerReminderApp ?: return null
         val container = app.container
 
-        CoroutineScope(Dispatchers.Default).launch {
+        return CoroutineScope(Dispatchers.Default).launch {
             val timetableRepo = container.timetableRepository
             val settingsRepo = container.settingsRepository
             val dayResolver = container.dayScheduleResolver

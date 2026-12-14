@@ -242,4 +242,53 @@ class ReminderPlannerTest {
         val asrAtAzan = events.firstOrNull { it.prayer == Prayer.ASR && it.kind == ReminderKind.AT_AZAN }
         assertNotNull(asrAtAzan)
     }
+
+    @Test
+    fun testMultipleOffsetsGetUniqueAlarmCodes() {
+        // Offsets like 10 and 30 (or 5 and 25) used to share a request code, so one alarm
+        // silently overwrote the other via PendingIntent.FLAG_UPDATE_CURRENT.
+        val date = LocalDate.of(2026, 3, 24)
+        val defaultRules = mapOf<String, JamaatRule>()
+        val todaySchedule = dayScheduleResolver.resolve(date, listOf(sampleTimetable), defaultRules)
+        val tomorrowSchedule = dayScheduleResolver.resolve(date.plusDays(1), listOf(sampleTimetable), defaultRules)
+        val now = date.atTime(0, 1).atZone(zoneId)
+
+        val settings = ReminderSettingsSnapshot(
+            remBeforeAzanOffsets = setOf(5, 10, 15, 20, 25, 30, 45),
+            remBeforeJamaatOffsets = setOf(2, 5, 10, 15, 20),
+            remJumuahBeforeAzanOffsets = setOf(10, 30, 60)
+        )
+
+        val events = reminderPlanner.plan(now, todaySchedule, tomorrowSchedule, settings, sampleTimetable)
+        val duplicates = events.groupBy { it.code }.filterValues { it.size > 1 }
+        assertTrue("Duplicate alarm codes: ${duplicates.keys}", duplicates.isEmpty())
+
+        val fajrBeforeAzan = events.filter {
+            it.prayer == Prayer.FAJR && it.kind == ReminderKind.BEFORE_AZAN && it.fireAtEpochSeconds > now.toEpochSecond() &&
+                java.time.Instant.ofEpochSecond(it.fireAtEpochSeconds).atZone(zoneId).toLocalDate() == date
+        }
+        assertEquals(setOf(5, 10, 15, 20, 25, 30, 45), fajrBeforeAzan.map { it.minutesOffset }.toSet())
+    }
+
+    @Test
+    fun testCalculateCodeIsUniqueAcrossPrayersKindsAndOffsets() {
+        val date = LocalDate.of(2026, 3, 24)
+        val seen = HashMap<Int, String>()
+        for (prayer in Prayer.values()) for (kind in ReminderKind.values()) for (offset in 0..999) {
+            val code = ReminderPlanner.calculateCode(date, prayer, kind, offset)
+            val prev = seen.put(code, "$prayer/$kind/$offset")
+            assertNull("Code $code shared by $prev and $prayer/$kind/$offset", prev)
+        }
+        // Special codes must not collide with prayer codes of any day.
+        val specials = (1..366).flatMap { doy ->
+            val d = LocalDate.ofYearDay(2028, doy)
+            listOf(ReminderPlanner.calculateMidnightCode(d), ReminderPlanner.calculateTableExpiringCode(d))
+        } + ReminderPlanner.TEST_REMINDER_CODE
+        for (doy in 1..366) {
+            val d = LocalDate.ofYearDay(2028, doy)
+            for (prayer in Prayer.values()) for (kind in ReminderKind.values()) for (offset in listOf(0, 5, 10, 30, 366, 999)) {
+                assertFalse(ReminderPlanner.calculateCode(d, prayer, kind, offset) in specials)
+            }
+        }
+    }
 }
