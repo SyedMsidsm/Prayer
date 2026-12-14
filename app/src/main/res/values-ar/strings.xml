@@ -1,3 +1,33 @@
 <resources>
     <string name="app_name">صف</string>
+    <string name="prayer_fajr">الفجر</string>
+    <string name="prayer_sunrise">الشروق</string>
+    <string name="prayer_dhuhr">الظهر</string>
+    <string name="prayer_asr">العصر</string>
+    <string name="prayer_maghrib">المغرب</string>
+    <string name="prayer_isha">العشاء</string>
+    <string name="prayer_jumuah">الجمعة</string>
+    <string name="am">ص</string>
+    <string name="pm">م</string>
+    <string name="jamaat">الإقامة</string>
+    <string name="next_prayer">الصلاة القادمة</string>
+    <string name="next_prayer_tomorrow">الصلاة القادمة · غدًا</string>
+    <string name="azan_in">الأذان بعد %1$s</string>
+    <string name="jamaat_in">الإقامة بعد %1$s</string>
+    <string name="hours_minutes">%1$s س %2$s د</string>
+    <string name="minutes">%1$s د</string>
+    <string name="pill_official">%1$s · رسمي</string>
+    <string name="hijri_date">%1$s %2$s %3$s</string>
+    <string name="hijri_approximate">%1$s (تقريبًا)</string>
+    <string name="place_time_note">الأوقات بتوقيت %1$s.</string>
+    <string name="second_place">%1$s · %2$s %3$s، بعد %4$s</string>
+    <string name="second_place_now">الوقت الآن في %1$s %2$s</string>
+    <string name="banner_estimated">أوقات تقديرية: انتهى الجدول. أضف الجدول الجديد.</string>
+    <string name="banner_no_times">لا يوجد جدول لهذا اليوم. أضف الجدول الجديد.</string>
+    <string name="banner_ending">ينتهي الجدول قريبًا. الأيام المتبقية بعد اليوم: %1$s</string>
+    <string name="nav_today">اليوم</string>
+    <string name="nav_timetables">الجداول</string>
+    <string name="nav_settings">الإعدادات</string>
+    <string name="coming_later">يأتي في مرحلة لاحقة من إعادة البناء.</string>
+    <string name="date_pattern">EEEE، d MMMM</string>
 </resources>

@@ -86,7 +86,7 @@ Approved mockups are in `docs/superpowers/specs/2026-12-14-saff-mockups/` (open 
 - Date line: weekday and date, Hijri date from the timetable.
 - Next prayer: name, large azan time, jamaat time, countdown pill ("Azan in 1 h 24 m"; after the azan it counts to jamaat).
 - **The day row:** the five prayers on one straight indigo line. Past stops faded, future stops hollow, the next prayer lifted with the Dawn dot. Times under each.
-- A compact list (sunrise and the remaining prayers, azan and jamaat).
+- A compact list of the whole day (all five prayers and sunrise, azan and jamaat); passed ones are quieter. *(Owner's change after trying phase 1.)*
 - **Second place line** (when set): "Dubai · Asr 3:52 PM, in 2 h 47 m, Dubai time now 1:05 PM". Tap for that place's full day.
 - Bottom bar: Today · Timetables · Settings.
 - **Background follows the sky** (§5.5), same five phases as the widgets.

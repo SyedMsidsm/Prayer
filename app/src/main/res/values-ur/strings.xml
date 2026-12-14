@@ -1,3 +1,33 @@
 <resources>
     <string name="app_name">صف</string>
+    <string name="prayer_fajr">فجر</string>
+    <string name="prayer_sunrise">طلوعِ آفتاب</string>
+    <string name="prayer_dhuhr">ظہر</string>
+    <string name="prayer_asr">عصر</string>
+    <string name="prayer_maghrib">مغرب</string>
+    <string name="prayer_isha">عشاء</string>
+    <string name="prayer_jumuah">جمعہ</string>
+    <string name="am">AM</string>
+    <string name="pm">PM</string>
+    <string name="jamaat">جماعت</string>
+    <string name="next_prayer">اگلی نماز</string>
+    <string name="next_prayer_tomorrow">اگلی نماز · کل</string>
+    <string name="azan_in">اذان %1$s میں</string>
+    <string name="jamaat_in">جماعت %1$s میں</string>
+    <string name="hours_minutes">%1$s گھنٹے %2$s منٹ</string>
+    <string name="minutes">%1$s منٹ</string>
+    <string name="pill_official">%1$s · سرکاری</string>
+    <string name="hijri_date">%1$s %2$s %3$s</string>
+    <string name="hijri_approximate">%1$s (تقریباً)</string>
+    <string name="place_time_note">اوقات %1$s کے وقت کے مطابق ہیں۔</string>
+    <string name="second_place">%1$s · %2$s %3$s، %4$s میں</string>
+    <string name="second_place_now">%1$s میں ابھی %2$s</string>
+    <string name="banner_estimated">اندازاً اوقات: ٹائم ٹیبل ختم ہو گیا ہے۔ نیا شامل کریں۔</string>
+    <string name="banner_no_times">آج کا کوئی ٹائم ٹیبل نہیں۔ نیا شامل کریں۔</string>
+    <string name="banner_ending">ٹائم ٹیبل جلد ختم ہو رہا ہے۔ آج کے بعد باقی دن: %1$s</string>
+    <string name="nav_today">آج</string>
+    <string name="nav_timetables">ٹائم ٹیبل</string>
+    <string name="nav_settings">ترتیبات</string>
+    <string name="coming_later">اگلے مرحلے میں آئے گا۔</string>
+    <string name="date_pattern">EEEE، d MMMM</string>
 </resources>

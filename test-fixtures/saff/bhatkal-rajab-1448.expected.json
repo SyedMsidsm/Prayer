@@ -1,0 +1,368 @@
+{
+ "place": "Bhatkal",
+ "hijriMonth": 7,
+ "hijriYear": 1448,
+ "timeZone": "Asia/Kolkata",
+ "days": [
+  {
+   "date": "2026-12-10",
+   "hijriDay": 1,
+   "times": {
+    "fajr": "05:24",
+    "sunrise": "06:44",
+    "dhuhr": "12:30",
+    "asr": "15:41",
+    "maghrib": "18:06",
+    "isha": "19:16"
+   }
+  },
+  {
+   "date": "2026-12-11",
+   "hijriDay": 2,
+   "times": {
+    "fajr": "05:24",
+    "sunrise": "06:45",
+    "dhuhr": "12:30",
+    "asr": "15:41",
+    "maghrib": "18:07",
+    "isha": "19:17"
+   }
+  },
+  {
+   "date": "2026-12-12",
+   "hijriDay": 3,
+   "times": {
+    "fajr": "05:25",
+    "sunrise": "06:45",
+    "dhuhr": "12:31",
+    "asr": "15:41",
+    "maghrib": "18:07",
+    "isha": "19:17"
+   }
+  },
+  {
+   "date": "2026-12-13",
+   "hijriDay": 4,
+   "times": {
+    "fajr": "05:25",
+    "sunrise": "06:46",
+    "dhuhr": "12:31",
+    "asr": "15:42",
+    "maghrib": "18:08",
+    "isha": "19:17"
+   }
+  },
+  {
+   "date": "2026-12-14",
+   "hijriDay": 5,
+   "times": {
+    "fajr": "05:26",
+    "sunrise": "06:46",
+    "dhuhr": "12:32",
+    "asr": "15:42",
+    "maghrib": "18:08",
+    "isha": "19:18"
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "hijriDay": 6,
+   "times": {
+    "fajr": "05:26",
+    "sunrise": "06:47",
+    "dhuhr": "12:32",
+    "asr": "15:43",
+    "maghrib": "18:08",
+    "isha": "19:18"
+   }
+  },
+  {
+   "date": "2026-12-16",
+   "hijriDay": 7,
+   "times": {
+    "fajr": "05:27",
+    "sunrise": "06:47",
+    "dhuhr": "12:33",
+    "asr": "15:43",
+    "maghrib": "18:09",
+    "isha": "19:19"
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "hijriDay": 8,
+   "times": {
+    "fajr": "05:27",
+    "sunrise": "06:48",
+    "dhuhr": "12:33",
+    "asr": "15:44",
+    "maghrib": "18:09",
+    "isha": "19:19"
+   }
+  },
+  {
+   "date": "2026-12-18",
+   "hijriDay": 9,
+   "times": {
+    "fajr": "05:28",
+    "sunrise": "06:49",
+    "dhuhr": "12:34",
+    "asr": "15:44",
+    "maghrib": "18:10",
+    "isha": "19:20"
+   }
+  },
+  {
+   "date": "2026-12-19",
+   "hijriDay": 10,
+   "times": {
+    "fajr": "05:28",
+    "sunrise": "06:49",
+    "dhuhr": "12:34",
+    "asr": "15:44",
+    "maghrib": "18:10",
+    "isha": "19:20"
+   }
+  },
+  {
+   "date": "2026-12-20",
+   "hijriDay": 11,
+   "times": {
+    "fajr": "05:29",
+    "sunrise": "06:50",
+    "dhuhr": "12:35",
+    "asr": "15:45",
+    "maghrib": "18:11",
+    "isha": "19:21"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "hijriDay": 12,
+   "times": {
+    "fajr": "05:29",
+    "sunrise": "06:50",
+    "dhuhr": "12:35",
+    "asr": "15:45",
+    "maghrib": "18:11",
+    "isha": "19:21"
+   }
+  },
+  {
+   "date": "2026-12-22",
+   "hijriDay": 13,
+   "times": {
+    "fajr": "05:30",
+    "sunrise": "06:51",
+    "dhuhr": "12:36",
+    "asr": "15:46",
+    "maghrib": "18:12",
+    "isha": "19:22"
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "hijriDay": 14,
+   "times": {
+    "fajr": "05:30",
+    "sunrise": "06:51",
+    "dhuhr": "12:36",
+    "asr": "15:46",
+    "maghrib": "18:12",
+    "isha": "19:22"
+   }
+  },
+  {
+   "date": "2026-12-24",
+   "hijriDay": 15,
+   "times": {
+    "fajr": "05:31",
+    "sunrise": "06:52",
+    "dhuhr": "12:37",
+    "asr": "15:47",
+    "maghrib": "18:13",
+    "isha": "19:23"
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "hijriDay": 16,
+   "times": {
+    "fajr": "05:31",
+    "sunrise": "06:52",
+    "dhuhr": "12:37",
+    "asr": "15:47",
+    "maghrib": "18:13",
+    "isha": "19:23"
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "hijriDay": 17,
+   "times": {
+    "fajr": "05:32",
+    "sunrise": "06:53",
+    "dhuhr": "12:38",
+    "asr": "15:48",
+    "maghrib": "18:14",
+    "isha": "19:24"
+   }
+  },
+  {
+   "date": "2026-12-27",
+   "hijriDay": 18,
+   "times": {
+    "fajr": "05:32",
+    "sunrise": "06:53",
+    "dhuhr": "12:38",
+    "asr": "15:48",
+    "maghrib": "18:14",
+    "isha": "19:24"
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "hijriDay": 19,
+   "times": {
+    "fajr": "05:33",
+    "sunrise": "06:53",
+    "dhuhr": "12:39",
+    "asr": "15:49",
+    "maghrib": "18:15",
+    "isha": "19:25"
+   }
+  },
+  {
+   "date": "2026-12-29",
+   "hijriDay": 20,
+   "times": {
+    "fajr": "05:33",
+    "sunrise": "06:54",
+    "dhuhr": "12:39",
+    "asr": "15:49",
+    "maghrib": "18:15",
+    "isha": "19:25"
+   }
+  },
+  {
+   "date": "2026-12-30",
+   "hijriDay": 21,
+   "times": {
+    "fajr": "05:34",
+    "sunrise": "06:54",
+    "dhuhr": "12:40",
+    "asr": "15:50",
+    "maghrib": "18:16",
+    "isha": "19:26"
+   }
+  },
+  {
+   "date": "2026-12-31",
+   "hijriDay": 22,
+   "times": {
+    "fajr": "05:34",
+    "sunrise": "06:55",
+    "dhuhr": "12:40",
+    "asr": "15:51",
+    "maghrib": "18:16",
+    "isha": "19:26"
+   }
+  },
+  {
+   "date": "2027-01-01",
+   "hijriDay": 23,
+   "times": {
+    "fajr": "05:35",
+    "sunrise": "06:55",
+    "dhuhr": "12:41",
+    "asr": "15:51",
+    "maghrib": "18:17",
+    "isha": "19:27"
+   }
+  },
+  {
+   "date": "2027-01-02",
+   "hijriDay": 24,
+   "times": {
+    "fajr": "05:35",
+    "sunrise": "06:56",
+    "dhuhr": "12:41",
+    "asr": "15:52",
+    "maghrib": "18:18",
+    "isha": "19:27"
+   }
+  },
+  {
+   "date": "2027-01-03",
+   "hijriDay": 25,
+   "times": {
+    "fajr": "05:35",
+    "sunrise": "06:56",
+    "dhuhr": "12:42",
+    "asr": "15:52",
+    "maghrib": "18:18",
+    "isha": "19:28"
+   }
+  },
+  {
+   "date": "2027-01-04",
+   "hijriDay": 26,
+   "times": {
+    "fajr": "05:36",
+    "sunrise": "06:56",
+    "dhuhr": "12:42",
+    "asr": "15:53",
+    "maghrib": "18:19",
+    "isha": "19:28"
+   }
+  },
+  {
+   "date": "2027-01-05",
+   "hijriDay": 27,
+   "times": {
+    "fajr": "05:36",
+    "sunrise": "06:57",
+    "dhuhr": "12:42",
+    "asr": "15:53",
+    "maghrib": "18:19",
+    "isha": "19:29"
+   }
+  },
+  {
+   "date": "2027-01-06",
+   "hijriDay": 28,
+   "times": {
+    "fajr": "05:37",
+    "sunrise": "06:57",
+    "dhuhr": "12:43",
+    "asr": "15:54",
+    "maghrib": "18:20",
+    "isha": "19:29"
+   }
+  },
+  {
+   "date": "2027-01-07",
+   "hijriDay": 29,
+   "times": {
+    "fajr": "05:37",
+    "sunrise": "06:57",
+    "dhuhr": "12:43",
+    "asr": "15:54",
+    "maghrib": "18:20",
+    "isha": "19:30"
+   }
+  },
+  {
+   "date": "2027-01-08",
+   "hijriDay": 30,
+   "times": {
+    "fajr": "05:37",
+    "sunrise": "06:58",
+    "dhuhr": "12:44",
+    "asr": "15:55",
+    "maghrib": "18:21",
+    "isha": "19:30"
+   }
+  }
+ ]
+}

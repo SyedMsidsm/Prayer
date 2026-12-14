@@ -89,25 +89,25 @@ enum class Role { MAIN, SECOND, HIDDEN }
 ### 1.1 Model and storage
 **Files:** `core/Model.kt`, `data/Store.kt`; test `StoreTest`.
 **Produces:** `Store(dir: File)` with `places(): List<Place>`, `savePlace(p)`, `timetables(placeId): List<Timetable>`, `save(t: Timetable)`, `delete(placeId, firstDate)`, plus `StateFlow` `state`. Files: `places.json`, `tables/<placeId>/<firstDate>.json`.
-- [ ] Tests: two places with the same month both survive a reload; saving a place with `role = MAIN` demotes the old main to `HIDDEN`; at most one `SECOND`; a corrupt JSON file is skipped, others load.
-- [ ] Implement; built-in Bhatkal asset (`bhatkal-official`, converted from `default_timetable.json` and `bhatkal_1448_06.json`) is seeded once.
+- [x] Tests: two places with the same month both survive a reload; saving a place with `role = MAIN` demotes the old main to `HIDDEN`; at most one `SECOND`; a corrupt JSON file is skipped, others load.
+- [x] Implement; built-in Bhatkal asset (`bhatkal-official`, converted from `default_timetable.json` and `bhatkal_1448_06.json`) is seeded once.
 
 ### 1.2 Resolver
 **Files:** `core/Resolver.kt` (port `DayScheduleResolver`); test `ResolverTest` (port `DomainResolverTest`).
 **Produces:** `resolve(date: LocalDate, place: Place, tables: List<Timetable>): DaySchedule`; `DaySchedule.at(prayer): ZonedDateTime?` which puts an Isha earlier than Maghrib on `date + 1`.
-- [ ] Tests: newest `importedAt` wins for a date; printed jamaat beats the rule; missing date ≤7 days after a table carries forward; ±3 days of last year used; otherwise `NONE` (no calculated times); Hijri from table, else `HijrahDate` with `hijriApproximate = true`; `00:15` Isha lands on the next day.
+- [x] Tests: newest `importedAt` wins for a date; printed jamaat beats the rule; missing date ≤7 days after a table carries forward; ±3 days of last year used; otherwise `NONE` (no calculated times); Hijri from table, else `HijrahDate` with `hijriApproximate = true`; `00:15` Isha lands on the next day.
 
 ### 1.3 Next prayer and sky phase
 **Files:** `core/SkyPhase.kt`, `core/Resolver.kt` (port `NextPrayerResolver`); test `SkyPhaseTest`.
 **Produces:** `nextPrayer(now: Instant, days: List<DaySchedule>, zone: ZoneId): NextPrayer?`; `enum SkyPhase { BEFORE_DAWN, MORNING, AFTERNOON, SUNSET, NIGHT }`, `skyPhase(now: Instant, today: DaySchedule, zone: ZoneId): SkyPhase`, `SkyPhase.gradient: List<Pair<Float, Long>>`, `SkyPhase.lightText: Boolean`.
-- [ ] Tests: phase at 1 s before and exactly at midnight, Sunrise, Dhuhr, Asr, Maghrib; every gradient stop under text has ≥4.5:1 contrast (darken the Sunset bottom stop `#B65E5A` if it fails); the answer is the same whatever the phone's default zone.
+- [x] Tests: phase at 1 s before and exactly at midnight, Sunrise, Dhuhr, Asr, Maghrib; every gradient stop under text has ≥4.5:1 contrast (darken the Sunset bottom stop `#B65E5A` if it fails); the answer is the same whatever the phone's default zone.
 
 Stops: before dawn `151C45, 2B2F66@62%, 6B4B78`; morning `CFE0F5, E6EEF8@60%, F4F5F9`; afternoon `F6E6CF, F8EEDF@55%, F4F5F9`; sunset `2A2457, 5A3A6E@55%, B65E5A`; night `0B1026, 121833@70%, 1A2147`.
 
 ### 1.4 Home
 **Files:** `ui/home/{HomeScreen,HomeViewModel,DayRow}.kt`, `ui/Nav.kt`, strings ×3.
-- [ ] Build D §5.2 from `home-directions.html` (day-row direction): place pill, date + Hijri, next prayer with countdown, day row, list, second-place line, bottom bar, estimated/ending banners. Day row mirrors in RTL.
-- [ ] Test `HomeStateTest`: the view state for a fixed instant (next prayer, past/future flags, countdown text target).
+- [x] Build D §5.2 from `home-directions.html` (day-row direction): place pill, date + Hijri, next prayer with countdown, day row, list, second-place line, bottom bar, estimated/ending banners. Day row mirrors in RTL.
+- [x] Test `HomeStateTest`: the view state for a fixed instant (next prayer, past/future flags, countdown text target).
 
 ## Phase 2: Reminders, notifications, voice
 
@@ -201,6 +201,5 @@ fun buildDays(table: ScanTable, roles: List<ColumnRole>, firstDate: LocalDate): 
 
 | Before | Question |
 |---|---|
-| Phase 1 | Drop the astronomical calculator (this plan does)? It only matches Bhatkal and would show wrong times elsewhere. When a timetable ends: 7 days carry-forward, then last year's, then nothing. |
-| Phase 1 | Download the Plus Jakarta Sans and Noto Arabic/Urdu fonts, or use the phone's fonts? |
+| any | Phone fonts are in use. Download Plus Jakarta Sans and Noto Arabic/Urdu instead? (The calculator is dropped, decided in Phase 1.) |
 | Phase 8 | Who records or generates the final voice clips? |

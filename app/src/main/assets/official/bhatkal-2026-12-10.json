@@ -1,0 +1,492 @@
+{
+ "schemaVersion": 2,
+ "kind": "prayerreminder.timetable",
+ "placeId": "bhatkal-official",
+ "placeName": "Bhatkal",
+ "timeZone": "Asia/Kolkata",
+ "revision": 1,
+ "edited": false,
+ "importedAt": 3,
+ "days": [
+  {
+   "date": "2026-12-10",
+   "times": {
+    "FAJR": "05:24",
+    "SUNRISE": "06:44",
+    "DHUHR": "12:30",
+    "ASR": "15:41",
+    "MAGHRIB": "18:06",
+    "ISHA": "19:16"
+   },
+   "hijri": {
+    "day": 1,
+    "month": 7,
+    "year": 1448
+   }
+  },
+  {
+   "date": "2026-12-11",
+   "times": {
+    "FAJR": "05:24",
+    "SUNRISE": "06:45",
+    "DHUHR": "12:30",
+    "ASR": "15:41",
+    "MAGHRIB": "18:07",
+    "ISHA": "19:17"
+   },
+   "hijri": {
+    "day": 2,
+    "month": 7,
+    "year": 1448
+   }
+  },
+  {
+   "date": "2026-12-12",
+   "times": {
+    "FAJR": "05:25",
+    "SUNRISE": "06:45",
+    "DHUHR": "12:31",
+    "ASR": "15:41",
+    "MAGHRIB": "18:07",
+    "ISHA": "19:17"
+   },
+   "hijri": {
+    "day": 3,
+    "month": 7,
+    "year": 1448
+   }
+  },
+  {
+   "date": "2026-12-13",
+   "times": {
+    "FAJR": "05:25",
+    "SUNRISE": "06:46",
+    "DHUHR": "12:31",
+    "ASR": "15:42",
+    "MAGHRIB": "18:08",
+    "ISHA": "19:17"
+   },
+   "hijri": {
+    "day": 4,
+    "month": 7,
+    "year": 1448
+   }
+  },
+  {
+   "date": "2026-12-14",
+   "times": {
+    "FAJR": "05:26",
+    "SUNRISE": "06:46",
+    "DHUHR": "12:32",
+    "ASR": "15:42",
+    "MAGHRIB": "18:08",
+    "ISHA": "19:18"
+   },
+   "hijri": {
+    "day": 5,
+    "month": 7,
+    "year": 1448
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "times": {
+    "FAJR": "05:26",
+    "SUNRISE": "06:47",
+    "DHUHR": "12:32",
+    "ASR": "15:43",
+    "MAGHRIB": "18:08",
+    "ISHA": "19:18"
+   },
+   "hijri": {
+    "day": 6,
+    "month": 7,
+    "year": 1448
+   }
+  },
+  {
+   "date": "2026-12-16",
+   "times": {
+    "FAJR": "05:27",
+    "SUNRISE": "06:47",
+    "DHUHR": "12:33",
+    "ASR": "15:43",
+    "MAGHRIB": "18:09",
+    "ISHA": "19:19"
+   },
+   "hijri": {
+    "day": 7,
+    "month": 7,
+    "year": 1448
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "times": {
+    "FAJR": "05:27",
+    "SUNRISE": "06:48",
+    "DHUHR": "12:33",
+    "ASR": "15:44",
+    "MAGHRIB": "18:09",
+    "ISHA": "19:19"
+   },
+   "hijri": {
+    "day": 8,
+    "month": 7,
+    "year": 1448
+   }
+  },
+  {
+   "date": "2026-12-18",
+   "times": {
+    "FAJR": "05:28",
+    "SUNRISE": "06:49",
+    "DHUHR": "12:34",
+    "ASR": "15:44",
+    "MAGHRIB": "18:10",
+    "ISHA": "19:20"
+   },
+   "hijri": {
+    "day": 9,
+    "month": 7,
+    "year": 1448
+   }
+  },
+  {
+   "date": "2026-12-19",
+   "times": {
+    "FAJR": "05:28",
+    "SUNRISE": "06:49",
+    "DHUHR": "12:34",
+    "ASR": "15:44",
+    "MAGHRIB": "18:10",
+    "ISHA": "19:20"
+   },
+   "hijri": {
+    "day": 10,
+    "month": 7,
+    "year": 1448
+   }
+  },
+  {
+   "date": "2026-12-20",
+   "times": {
+    "FAJR": "05:29",
+    "SUNRISE": "06:50",
+    "DHUHR": "12:35",
+    "ASR": "15:45",
+    "MAGHRIB": "18:11",
+    "ISHA": "19:21"
+   },
+   "hijri": {
+    "day": 11,
+    "month": 7,
+    "year": 1448
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "times": {
+    "FAJR": "05:29",
+    "SUNRISE": "06:50",
+    "DHUHR": "12:35",
+    "ASR": "15:45",
+    "MAGHRIB": "18:11",
+    "ISHA": "19:21"
+   },
+   "hijri": {
+    "day": 12,
+    "month": 7,
+    "year": 1448
+   }
+  },
+  {
+   "date": "2026-12-22",
+   "times": {
+    "FAJR": "05:30",
+    "SUNRISE": "06:51",
+    "DHUHR": "12:36",
+    "ASR": "15:46",
+    "MAGHRIB": "18:12",
+    "ISHA": "19:22"
+   },
+   "hijri": {
+    "day": 13,
+    "month": 7,
+    "year": 1448
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "times": {
+    "FAJR": "05:30",
+    "SUNRISE": "06:51",
+    "DHUHR": "12:36",
+    "ASR": "15:46",
+    "MAGHRIB": "18:12",
+    "ISHA": "19:22"
+   },
+   "hijri": {
+    "day": 14,
+    "month": 7,
+    "year": 1448
+   }
+  },
+  {
+   "date": "2026-12-24",
+   "times": {
+    "FAJR": "05:31",
+    "SUNRISE": "06:52",
+    "DHUHR": "12:37",
+    "ASR": "15:47",
+    "MAGHRIB": "18:13",
+    "ISHA": "19:23"
+   },
+   "hijri": {
+    "day": 15,
+    "month": 7,
+    "year": 1448
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "times": {
+    "FAJR": "05:31",
+    "SUNRISE": "06:52",
+    "DHUHR": "12:37",
+    "ASR": "15:47",
+    "MAGHRIB": "18:13",
+    "ISHA": "19:23"
+   },
+   "hijri": {
+    "day": 16,
+    "month": 7,
+    "year": 1448
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "times": {
+    "FAJR": "05:32",
+    "SUNRISE": "06:53",
+    "DHUHR": "12:38",
+    "ASR": "15:48",
+    "MAGHRIB": "18:14",
+    "ISHA": "19:24"
+   },
+   "hijri": {
+    "day": 17,
+    "month": 7,
+    "year": 1448
+   }
+  },
+  {
+   "date": "2026-12-27",
+   "times": {
+    "FAJR": "05:32",
+    "SUNRISE": "06:53",
+    "DHUHR": "12:38",
+    "ASR": "15:48",
+    "MAGHRIB": "18:14",
+    "ISHA": "19:24"
+   },
+   "hijri": {
+    "day": 18,
+    "month": 7,
+    "year": 1448
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "times": {
+    "FAJR": "05:33",
+    "SUNRISE": "06:53",
+    "DHUHR": "12:39",
+    "ASR": "15:49",
+    "MAGHRIB": "18:15",
+    "ISHA": "19:25"
+   },
+   "hijri": {
+    "day": 19,
+    "month": 7,
+    "year": 1448
+   }
+  },
+  {
+   "date": "2026-12-29",
+   "times": {
+    "FAJR": "05:33",
+    "SUNRISE": "06:54",
+    "DHUHR": "12:39",
+    "ASR": "15:49",
+    "MAGHRIB": "18:15",
+    "ISHA": "19:25"
+   },
+   "hijri": {
+    "day": 20,
+    "month": 7,
+    "year": 1448
+   }
+  },
+  {
+   "date": "2026-12-30",
+   "times": {
+    "FAJR": "05:34",
+    "SUNRISE": "06:54",
+    "DHUHR": "12:40",
+    "ASR": "15:50",
+    "MAGHRIB": "18:16",
+    "ISHA": "19:26"
+   },
+   "hijri": {
+    "day": 21,
+    "month": 7,
+    "year": 1448
+   }
+  },
+  {
+   "date": "2026-12-31",
+   "times": {
+    "FAJR": "05:34",
+    "SUNRISE": "06:55",
+    "DHUHR": "12:40",
+    "ASR": "15:51",
+    "MAGHRIB": "18:16",
+    "ISHA": "19:26"
+   },
+   "hijri": {
+    "day": 22,
+    "month": 7,
+    "year": 1448
+   }
+  },
+  {
+   "date": "2027-01-01",
+   "times": {
+    "FAJR": "05:35",
+    "SUNRISE": "06:55",
+    "DHUHR": "12:41",
+    "ASR": "15:51",
+    "MAGHRIB": "18:17",
+    "ISHA": "19:27"
+   },
+   "hijri": {
+    "day": 23,
+    "month": 7,
+    "year": 1448
+   }
+  },
+  {
+   "date": "2027-01-02",
+   "times": {
+    "FAJR": "05:35",
+    "SUNRISE": "06:56",
+    "DHUHR": "12:41",
+    "ASR": "15:52",
+    "MAGHRIB": "18:18",
+    "ISHA": "19:27"
+   },
+   "hijri": {
+    "day": 24,
+    "month": 7,
+    "year": 1448
+   }
+  },
+  {
+   "date": "2027-01-03",
+   "times": {
+    "FAJR": "05:35",
+    "SUNRISE": "06:56",
+    "DHUHR": "12:42",
+    "ASR": "15:52",
+    "MAGHRIB": "18:18",
+    "ISHA": "19:28"
+   },
+   "hijri": {
+    "day": 25,
+    "month": 7,
+    "year": 1448
+   }
+  },
+  {
+   "date": "2027-01-04",
+   "times": {
+    "FAJR": "05:36",
+    "SUNRISE": "06:56",
+    "DHUHR": "12:42",
+    "ASR": "15:53",
+    "MAGHRIB": "18:19",
+    "ISHA": "19:28"
+   },
+   "hijri": {
+    "day": 26,
+    "month": 7,
+    "year": 1448
+   }
+  },
+  {
+   "date": "2027-01-05",
+   "times": {
+    "FAJR": "05:36",
+    "SUNRISE": "06:57",
+    "DHUHR": "12:42",
+    "ASR": "15:53",
+    "MAGHRIB": "18:19",
+    "ISHA": "19:29"
+   },
+   "hijri": {
+    "day": 27,
+    "month": 7,
+    "year": 1448
+   }
+  },
+  {
+   "date": "2027-01-06",
+   "times": {
+    "FAJR": "05:37",
+    "SUNRISE": "06:57",
+    "DHUHR": "12:43",
+    "ASR": "15:54",
+    "MAGHRIB": "18:20",
+    "ISHA": "19:29"
+   },
+   "hijri": {
+    "day": 28,
+    "month": 7,
+    "year": 1448
+   }
+  },
+  {
+   "date": "2027-01-07",
+   "times": {
+    "FAJR": "05:37",
+    "SUNRISE": "06:57",
+    "DHUHR": "12:43",
+    "ASR": "15:54",
+    "MAGHRIB": "18:20",
+    "ISHA": "19:30"
+   },
+   "hijri": {
+    "day": 29,
+    "month": 7,
+    "year": 1448
+   }
+  },
+  {
+   "date": "2027-01-08",
+   "times": {
+    "FAJR": "05:37",
+    "SUNRISE": "06:58",
+    "DHUHR": "12:44",
+    "ASR": "15:55",
+    "MAGHRIB": "18:21",
+    "ISHA": "19:30"
+   },
+   "hijri": {
+    "day": 30,
+    "month": 7,
+    "year": 1448
+   }
+  }
+ ]
+}
