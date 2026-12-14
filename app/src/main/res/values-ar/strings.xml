@@ -30,4 +30,42 @@
     <string name="nav_settings">الإعدادات</string>
     <string name="coming_later">يأتي في مرحلة لاحقة من إعادة البناء.</string>
     <string name="date_pattern">EEEE، d MMMM</string>
+    <string name="today_word">اليوم</string>
+    <string name="notif_azan_jamaat">الأذان %1$s · الإقامة %2$s</string>
+    <string name="notif_before_azan">%1$s بعد %2$s</string>
+    <string name="notif_before_jamaat">إقامة %1$s بعد %2$s</string>
+    <string name="notif_at_azan">%1$s · حان وقت الأذان</string>
+    <string name="notif_jamaat_at">الإقامة %1$s</string>
+    <string name="notif_sunrise">حان وقت الشروق</string>
+    <string name="notif_second_title">%1$s · أذان %2$s</string>
+    <string name="notif_second_text">%1$s بتوقيت %2$s</string>
+    <string name="notif_also">وأيضًا %1$s، %2$s</string>
+    <string name="notif_ending_title">جدول %1$s ينتهي %2$s</string>
+    <string name="notif_ending_text">أضف الجدول التالي لتبقى أوقات %1$s دقيقة.</string>
+    <string name="notif_speaking">جارٍ النطق…</string>
+    <string name="notif_azan_playing">الأذان يُرفع</string>
+    <string name="stop_voice">إيقاف الصوت</string>
+    <string name="stop_azan">إيقاف الأذان</string>
+    <string name="mute_today">كتم %1$s اليوم</string>
+    <string name="estimated_suffix">(تقديري)</string>
+    <string name="channel_voice">التذكيرات (صوت ناطق)</string>
+    <string name="channel_sound">التذكيرات (نغمة)</string>
+    <string name="channel_second">المكان الثاني</string>
+    <string name="channel_general">عام</string>
+    <plurals name="minutes_long">
+        <item quantity="zero">%d دقيقة</item>
+        <item quantity="one">دقيقة واحدة</item>
+        <item quantity="two">دقيقتين</item>
+        <item quantity="few">%d دقائق</item>
+        <item quantity="many">%d دقيقة</item>
+        <item quantity="other">%d دقيقة</item>
+    </plurals>
+    <plurals name="in_days">
+        <item quantity="zero">بعد %d يوم</item>
+        <item quantity="one">بعد يوم واحد</item>
+        <item quantity="two">بعد يومين</item>
+        <item quantity="few">بعد %d أيام</item>
+        <item quantity="many">بعد %d يومًا</item>
+        <item quantity="other">بعد %d يوم</item>
+    </plurals>
 </resources>

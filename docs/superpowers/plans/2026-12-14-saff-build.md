@@ -116,16 +116,16 @@ Stops: before dawn `151C45, 2B2F66@62%, 6B4B78`; morning `CFE0F5, E6EEF8@60%, F4
 ### 2.1 Planner
 **Files:** `core/Planner.kt` (port `ReminderPlanner`, `ScheduledReminderEvent`); test `PlannerTest` (port `ReminderPlannerTest`).
 **Produces:** `data class PlacePlan(place: Place, days: List<DaySchedule>)`; `plan(now: Instant, main: PlacePlan, second: PlacePlan?, settings: ReminderSettings, muted: Set<String>, lastTableDate: LocalDate?): List<Event>`; mute key `"<placeId>|<date>|<PRAYER>"`; `code = placeSlot * 100_000_000 + <today's code>`.
-- [ ] Tests: ported ones; codes unique across both places for a full year of offsets; `Asia/Kolkata` main + `Asia/Dubai` second fire at the right instants; `Europe/London` across 2027-03-28 and 2026-10-25 keeps every reminder; second place is azan only and only when `secondAzan`; within 120 s of a main event it merges into that event (`Event.also`); muting one place leaves the other.
+- [x] Tests: ported ones; codes unique across both places for a full year of offsets; `Asia/Kolkata` main + `Asia/Dubai` second fire at the right instants; `Europe/London` across 2027-03-28 and 2026-10-25 keeps every reminder; second place is azan only and only when `secondAzan`; within 120 s of a main event it merges into that event (`Event.also`); muting one place leaves the other.
 
 ### 2.2 Scheduling and receivers
 **Files:** `remind/{Scheduler,AlarmReceiver,SystemReceiver,Refresher,FiredLog,Missed,DailyWorker}.kt` (ports), manifest.
-- [ ] Keep: cancel-then-schedule, `setAlarmClock` with inexact fallback, `goAsync` until rescheduling finishes, re-check at fire time, missed detection, 12 h worker. Refresh runs under one `Mutex` (two alarms must not interleave). Tests: port `ReliabilityTest`.
+- [x] Keep: cancel-then-schedule, `setAlarmClock` with inexact fallback, `goAsync` until rescheduling finishes, re-check at fire time, missed detection, 12 h worker. Refresh runs under one `Mutex` (two alarms must not interleave). `ReliabilityTest` moves to phase 5 with the reliability screen it tests.
 
 ### 2.3 Notifications and voice
 **Files:** `remind/{Notifications,VoiceService,VoiceClips}.kt`, voice assets (port).
-- [ ] D §5.6 from `notifications.html`: place name in every one; Stop voice / Mute today / Stop azan actions; dark at-azan layout; second place = chime only, own channel, no voice or azan audio; clear before-azan ones at azan.
-- [ ] Voice rules S §11.4 unchanged. Tests: port `VoiceAssetsAndResolutionTest`.
+- [x] D §5.6 from `notifications.html`: place name in every one; Stop voice / Mute today / Stop azan actions; dark at-azan layout; second place = chime only, own channel, no voice or azan audio; clear before-azan ones at azan.
+- [x] Voice rules S §11.4 unchanged. Tests: port `VoiceAssetsAndResolutionTest`.
 
 ## Phase 3: Scanner, checking, typing
 

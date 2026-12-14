@@ -68,7 +68,9 @@ fun DayRow(stops: List<Stop>, friday: Boolean, colors: HomeColors) {
 }
 
 @Composable
-fun prayerName(prayer: Prayer, friday: Boolean): String = stringResource(
+fun prayerName(prayer: Prayer, friday: Boolean): String = stringResource(prayerNameRes(prayer, friday))
+
+fun prayerNameRes(prayer: Prayer, friday: Boolean): Int =
     if (friday && prayer == Prayer.DHUHR) R.string.prayer_jumuah else when (prayer) {
         Prayer.FAJR -> R.string.prayer_fajr
         Prayer.SUNRISE -> R.string.prayer_sunrise
@@ -77,4 +79,3 @@ fun prayerName(prayer: Prayer, friday: Boolean): String = stringResource(
         Prayer.MAGHRIB -> R.string.prayer_maghrib
         Prayer.ISHA -> R.string.prayer_isha
     }
-)

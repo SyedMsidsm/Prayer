@@ -1,6 +1,11 @@
 package com.syedmsidsm.prayerreminder
 
 import android.app.Application
+import com.syedmsidsm.prayerreminder.remind.DailyWorker
+import com.syedmsidsm.prayerreminder.remind.Scheduler
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import com.syedmsidsm.prayerreminder.core.Place
 import com.syedmsidsm.prayerreminder.core.Role
 import com.syedmsidsm.prayerreminder.core.Source
@@ -9,6 +14,15 @@ import com.syedmsidsm.prayerreminder.data.decodeTimetable
 
 class SaffApp : Application() {
     val store by lazy { Store(filesDir).also(::addBundledTables) }
+
+    override fun onCreate() {
+        super.onCreate()
+        // Sets the alarms at every start and again whenever places or timetables change.
+        CoroutineScope(Dispatchers.IO).launch {
+            store.state.collect { Scheduler.refresh(this@SaffApp) }
+        }
+        DailyWorker.enqueue(this)
+    }
 
     /** Adds the official Bhatkal months shipped with the app; months already saved are left alone. */
     private fun addBundledTables(store: Store) {

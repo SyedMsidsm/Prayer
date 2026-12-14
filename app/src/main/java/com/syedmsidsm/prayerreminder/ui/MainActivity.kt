@@ -1,6 +1,8 @@
 package com.syedmsidsm.prayerreminder.ui
 
 import android.graphics.Color.TRANSPARENT
+import android.Manifest
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
@@ -54,6 +56,10 @@ class MainActivity : AppCompatActivity() {
         installSplashScreen()
         super.onCreate(savedInstanceState)
         val store = (application as SaffApp).store
+        // Onboarding (phase 5) will explain this first; without it no reminder can show.
+        if (savedInstanceState == null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 0)
+        }
         // Light status icons while the Night opening shows.
         enableEdgeToEdge(statusBarStyle = SystemBarStyle.dark(TRANSPARENT))
         setContent {
