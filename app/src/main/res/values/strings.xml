@@ -184,4 +184,10 @@
     <string name="ring_body">Some phones stop apps to save battery. A minute here keeps your reminders on time.</string>
     <string name="allow_notifications">Allow notifications</string>
     <string name="finish">Done</string>
+    <string name="widget_small">Saff: next prayer</string>
+    <string name="widget_wide">Saff: today</string>
+    <string name="widget_slim">Saff: one line</string>
+    <string name="widget_azan_in" formatted="false">Azan in %s</string>
+    <string name="widget_jamaat_in" formatted="false">Jamaat in %s</string>
+    <string name="widget_no_times">Open Saff to add a timetable</string>
 </resources>

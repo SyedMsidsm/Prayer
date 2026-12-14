@@ -192,4 +192,10 @@
     <string name="ring_body">بعض الهواتف توقف التطبيقات لتوفير البطارية. دقيقة هنا تحفظ تذكيراتك في وقتها.</string>
     <string name="allow_notifications">اسمح بالإشعارات</string>
     <string name="finish">تم</string>
+    <string name="widget_small">صف: الصلاة القادمة</string>
+    <string name="widget_wide">صف: اليوم</string>
+    <string name="widget_slim">صف: سطر واحد</string>
+    <string name="widget_azan_in" formatted="false">الأذان بعد %s</string>
+    <string name="widget_jamaat_in" formatted="false">الإقامة بعد %s</string>
+    <string name="widget_no_times">افتح صف لإضافة جدول</string>
 </resources>

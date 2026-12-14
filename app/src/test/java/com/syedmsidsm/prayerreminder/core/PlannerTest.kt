@@ -62,6 +62,8 @@ class PlannerTest {
             muted = setOf(muteKey("p", "2026-03-24", Prayer.MAGHRIB))
         )
         assertNull(events.of("2026-03-24", Prayer.ASR, Kind.AT_AZAN))
+        // The widgets still change at that azan.
+        assertNotNull(events.singleOrNull { it.kind == Kind.PHASE && it.fireAt == epoch("2026-03-24T15:59") })
         assertNotNull(events.of("2026-03-24", Prayer.ASR, Kind.BEFORE_AZAN))
         assertTrue(events.none { it.date == "2026-03-24" && it.prayer == Prayer.MAGHRIB && it.isReminder })
         assertNotNull(events.of("2026-03-25", Prayer.MAGHRIB, Kind.AT_AZAN))

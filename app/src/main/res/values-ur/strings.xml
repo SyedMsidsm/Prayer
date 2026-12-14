@@ -184,4 +184,10 @@
     <string name="ring_body">کچھ فون بیٹری بچانے کو ایپس روک دیتے ہیں۔ یہاں ایک منٹ دیں تاکہ یاد دہانی وقت پر آئے۔</string>
     <string name="allow_notifications">اطلاعات کی اجازت دیں</string>
     <string name="finish">ہو گیا</string>
+    <string name="widget_small">صف: اگلی نماز</string>
+    <string name="widget_wide">صف: آج</string>
+    <string name="widget_slim">صف: ایک سطر</string>
+    <string name="widget_azan_in" formatted="false">اذان %s میں</string>
+    <string name="widget_jamaat_in" formatted="false">جماعت %s میں</string>
+    <string name="widget_no_times">ٹائم ٹیبل کے لیے صف کھولیں</string>
 </resources>

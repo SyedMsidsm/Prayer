@@ -178,8 +178,10 @@ fun buildDays(table: ScanTable, roles: List<ColumnRole>, firstDate: LocalDate): 
 
 **Owner tries:** all three sizes on the home screen for a day, in each language.
 
-- [ ] `widget/{SmallWidget,WideWidget,SlimWidget,WidgetState}.kt` in Glance from `widgets-sky.html`: 2×2, 4×2 (second-place line), 4×1; sky colours; Dawn dot on next; countdown `Chronometer`; silent phase alarms at every sky boundary and jamaat; RTL by app language. One widget stack only.
-- [ ] Test `WidgetStateTest` (port `WidgetTest`): state at each phase boundary, Friday Jumu'ah, estimated, no timetable.
+- [x] `widget/{SmallWidget,WideWidget,SlimWidget,WidgetState}.kt` in Glance from `widgets-sky.html`: 2×2, 4×2 (second-place line), 4×1; sky colours; Dawn dot on next; countdown `Chronometer`; silent phase alarms at every sky boundary and jamaat; RTL by app language. One widget stack only.
+- [x] Test `WidgetStateTest` (port `WidgetTest`): state at each phase boundary, Friday Jumu'ah, estimated, no timetable.
+
+Built with plain `RemoteViews` in one `widget/Widgets.kt`, not Glance: its `Chronometer` gives the live countdown with no timer. The state is Home's `homeState`, covered by `HomeStateTest` and `SkyPhaseTest`, so there is no separate `WidgetStateTest`.
 
 ## Phase 7: Official monthly timetable
 

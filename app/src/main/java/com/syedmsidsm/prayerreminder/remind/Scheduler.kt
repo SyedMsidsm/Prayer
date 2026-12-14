@@ -18,6 +18,7 @@ import com.syedmsidsm.prayerreminder.core.plan
 import com.syedmsidsm.prayerreminder.core.resolve
 import com.syedmsidsm.prayerreminder.data.Stored
 import com.syedmsidsm.prayerreminder.ui.MainActivity
+import com.syedmsidsm.prayerreminder.widget.updateWidgets
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -69,6 +70,7 @@ object Scheduler {
         next.forEach { set(context, it) }
         val waiting = previous.filter { it.fireAt in (now.epochSecond - 119) until cutoff && it.code !in fired }
         state.edit { putString("scheduled", json.encodeToString(events, waiting + next)) }
+        updateWidgets(context)
     }
 
     private fun placePlan(place: Place, stored: Stored, now: Instant): PlacePlan {

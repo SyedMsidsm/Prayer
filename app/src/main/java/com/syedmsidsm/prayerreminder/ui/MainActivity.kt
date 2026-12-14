@@ -36,6 +36,7 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.syedmsidsm.prayerreminder.remind.Scheduler
 import com.syedmsidsm.prayerreminder.ui.settings.SettingsPage
 import com.syedmsidsm.prayerreminder.ui.settings.SettingsScreen
+import com.syedmsidsm.prayerreminder.widget.updateWidgets
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -114,6 +115,8 @@ class MainActivity : AppCompatActivity() {
         var missed by remember { mutableStateOf(false) }
         LifecycleResumeEffect(Unit) {
             missed = Scheduler.missedRecently(this@MainActivity)
+            // Picks up a language change, which recreates this screen.
+            updateWidgets(this@MainActivity)
             onPauseOrDispose {}
         }
         val stored by store.state.collectAsStateWithLifecycle()

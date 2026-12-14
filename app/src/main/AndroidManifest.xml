@@ -79,6 +79,19 @@
             <meta-data android:name="autoStoreLocales" android:value="true" />
         </service>
 
+        <receiver android:name=".widget.SmallWidget" android:exported="false" android:label="@string/widget_small">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_small_info" />
+        </receiver>
+        <receiver android:name=".widget.WideWidget" android:exported="false" android:label="@string/widget_wide">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_wide_info" />
+        </receiver>
+        <receiver android:name=".widget.SlimWidget" android:exported="false" android:label="@string/widget_slim">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_slim_info" />
+        </receiver>
+
         <receiver android:name=".remind.AlarmReceiver" android:exported="false" />
 
         <receiver android:name=".remind.SystemReceiver" android:exported="false">

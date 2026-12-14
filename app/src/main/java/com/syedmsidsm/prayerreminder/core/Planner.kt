@@ -120,7 +120,10 @@ private fun placeEvents(slot: Int, plan: PlacePlan, settings: ReminderSettings, 
             }
 
             val sunrise = prayer == Prayer.SUNRISE
-            if (if (sunrise) settings.sunriseAt else settings.atAzan) add(Kind.AT_AZAN, azan.toEpochSecond())
+            val wanted = if (sunrise) settings.sunriseAt else settings.atAzan
+            if (wanted) add(Kind.AT_AZAN, azan.toEpochSecond())
+            // The sky and "what's next" change here too, so wake silently when no reminder does.
+            if (!wanted || silenced || "$key|${Kind.AT_AZAN.name}" in settings.off) add(Kind.PHASE, azan.toEpochSecond(), 1)
             if (sunrise) continue
 
             (if (jumuah) settings.jumuahBeforeAzan else settings.beforeAzan).filter { it > 0 }
