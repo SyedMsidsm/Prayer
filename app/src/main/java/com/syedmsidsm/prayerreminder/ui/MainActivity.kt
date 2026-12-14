@@ -33,6 +33,8 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.lifecycle.compose.LifecycleResumeEffect
+import androidx.core.content.ContextCompat
+import com.syedmsidsm.prayerreminder.remind.Notifications
 import com.syedmsidsm.prayerreminder.remind.Scheduler
 import com.syedmsidsm.prayerreminder.ui.settings.SettingsPage
 import com.syedmsidsm.prayerreminder.ui.settings.SettingsScreen
@@ -120,6 +122,7 @@ class MainActivity : AppCompatActivity() {
             missed = Scheduler.missedRecently(this@MainActivity)
             // Picks up a language change, which recreates this screen.
             updateWidgets(this@MainActivity)
+            Notifications.createChannels(ContextCompat.getContextForLanguage(this@MainActivity))
             onPauseOrDispose {}
         }
         val stored by store.state.collectAsStateWithLifecycle()

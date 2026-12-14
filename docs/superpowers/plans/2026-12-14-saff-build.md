@@ -201,10 +201,12 @@ Built: one `sync/UpdateWorker` job every 3 hours (battery not low, no network co
 
 ## Phase 8: Polish and release
 
-- [ ] Arabic/Urdu review by a fluent reader; RTL and large-font pass; channel names on language change (port `LanguageAndPolishTest`).
+- [x] RTL and large-font pass on the emulator; channel names follow the app language; every string exists in all three (`TranslationsTest`); tapping the second place shows its day (S 5.2); a heading read as "1SHA" is now Isha.
+- [ ] Arabic/Urdu wording read by a fluent reader.
 - [ ] Licences: final voice clips (S §11.3, preview voices are not licensed for release) and the right to ship the azan recordings.
-- [ ] R8 release build tested on the phone; 3 days of real use on two phones; trademark search for "Saff".
-- [ ] With OK: merge to `main` (CI green), tag `v4.0.0`.
+- [x] R8 release build run on the emulator (signed with the debug key): setup, test reminder, photo reading, file import.
+- [ ] Release build on the phone; 3 days of real use on two phones; trademark search for "Saff".
+- [ ] With OK, after the above: merge to `main` (CI green), tag `v4.0.0` (the tag needs the signing key secrets).
 
 ## Owner decisions still open
 

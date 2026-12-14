@@ -58,7 +58,9 @@ private fun distance(a: String, b: String): Int {
     return previous[b.length]
 }
 
-private fun fromHeader(header: String): ColumnRole? {
+private fun fromHeader(raw: String): ColumnRole? {
+    // The text reader often puts a digit where a letter is: "1SHA", "5EHRI".
+    val header = raw.replace('1', 'i').replace('5', 's').replace('0', 'o')
     val joined = header.lowercase().filter { it in 'a'..'z' }
     if (listOf("islamic", "hijri", "isdate", "arabicdate").any { it in joined }) return ColumnRole.HIJRI
     val words = header.lowercase().split(' ', '.', '/', '-', '\'').map { w -> w.filter { it in 'a'..'z' } }

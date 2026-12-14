@@ -1,5 +1,12 @@
 package com.syedmsidsm.prayerreminder.ui.home
 
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import com.syedmsidsm.prayerreminder.core.Prayer
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -75,7 +82,8 @@ fun skyBrush(phase: SkyPhase) =
 fun shortTime(t: LocalTime) = "${(t.hour % 12).let { if (it == 0) 12 else it }}:${t.minute.toString().padStart(2, '0')}"
 
 @Composable
-fun longTime(t: LocalTime) = "${shortTime(t)} ${stringResource(if (t.hour < 12) R.string.am else R.string.pm)}"
+fun longTime(t: LocalTime) =
+    "\u2068${shortTime(t)} ${stringResource(if (t.hour < 12) R.string.am else R.string.pm)}\u2069"
 
 /** Whole minutes, rounded up, so it never says 0 while there is still time. */
 @Composable
@@ -175,7 +183,9 @@ fun HomeScreen(
 
         state.second?.let { second ->
             val next = second.next
-            Card(colors, Modifier.padding(top = 12.dp)) {
+            var open by rememberSaveable { mutableStateOf(false) }
+            if (open) SecondDay(second) { open = false }
+            Card(colors, Modifier.padding(top = 12.dp).clickable { open = true }) {
                 Text(
                     stringResource(
                         R.string.second_place, second.name, prayerName(next.prayer, next.day.isFriday),
@@ -235,3 +245,30 @@ private fun Header(state: HomeState, colors: HomeColors, onPlace: () -> Unit) {
         }
     }
 }
+
+/** The day of the second place's next prayer, in its own time. */
+@Composable
+private fun SecondDay(second: SecondPlace, close: () -> Unit) {
+    val day = second.next.day
+    AlertDialog(
+        onDismissRequest = close,
+        confirmButton = { TextButton(onClick = close) { Text(stringResource(android.R.string.ok)) } },
+        title = { Text(second.name) },
+        text = {
+            Column {
+                Prayer.entries.forEach { prayer ->
+                    val azan = day.azan[prayer] ?: return@forEach
+                    Row(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+                        Text(prayerName(prayer, day.isFriday), Modifier.weight(1f))
+                        Text(longTime(azan), softWrap = false)
+                        Text(
+                            day.jamaat[prayer]?.let { longTime(it) } ?: "—",
+                            Modifier.widthIn(min = 80.dp).padding(start = 8.dp), textAlign = TextAlign.End, softWrap = false
+                        )
+                    }
+                }
+            }
+        }
+    )
+}
+

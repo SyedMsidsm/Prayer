@@ -145,7 +145,7 @@ object Notifications {
         return builder.build()
     }
 
-    private fun createChannels(context: Context) {
+    fun createChannels(context: Context) {
         fun channel(id: String, name: Int, importance: Int = NotificationManager.IMPORTANCE_HIGH) =
             NotificationChannel(id, context.getString(name), importance).apply { enableVibration(true) }
         val event = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_NOTIFICATION_EVENT)
