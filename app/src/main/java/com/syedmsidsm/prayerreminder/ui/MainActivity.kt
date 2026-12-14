@@ -2,11 +2,21 @@ package com.syedmsidsm.prayerreminder.ui
 
 import android.graphics.Color.TRANSPARENT
 import android.Manifest
+import android.content.Intent
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material3.MaterialTheme
+import androidx.core.content.IntentCompat
+import com.syedmsidsm.prayerreminder.ui.importing.ImportFlow
+import com.syedmsidsm.prayerreminder.ui.importing.ImportViewModel
+import com.syedmsidsm.prayerreminder.ui.importing.Step
+import com.syedmsidsm.prayerreminder.ui.importing.TimetablesScreen
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -52,6 +62,8 @@ import java.time.ZoneId
 private enum class Tab { TODAY, TIMETABLES, SETTINGS }
 
 class MainActivity : AppCompatActivity() {
+    private val importing: ImportViewModel by viewModels()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
         super.onCreate(savedInstanceState)
@@ -60,6 +72,7 @@ class MainActivity : AppCompatActivity() {
         if (savedInstanceState == null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 0)
         }
+        if (savedInstanceState == null) takeShared(intent)
         // Light status icons while the Night opening shows.
         enableEdgeToEdge(statusBarStyle = SystemBarStyle.dark(TRANSPARENT))
         setContent {
@@ -68,6 +81,22 @@ class MainActivity : AppCompatActivity() {
                 if (opened) App(store) else Opening(onDone = { opened = true })
             }
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        takeShared(intent)
+    }
+
+    /** Pictures shared to Saff from WhatsApp or the gallery. */
+    private fun takeShared(intent: Intent) {
+        val uris = when (intent.action) {
+            Intent.ACTION_SEND -> listOfNotNull(IntentCompat.getParcelableExtra(intent, Intent.EXTRA_STREAM, Uri::class.java))
+            Intent.ACTION_SEND_MULTIPLE ->
+                IntentCompat.getParcelableArrayListExtra(intent, Intent.EXTRA_STREAM, Uri::class.java).orEmpty()
+            else -> emptyList()
+        }
+        importing.read(uris)
     }
 
     @Composable
@@ -85,18 +114,28 @@ class MainActivity : AppCompatActivity() {
             }
         }
         val home = homeState(now, stored, ZoneId.systemDefault())
+        val adding = importing.step != Step.CLOSED
+        // Tables and forms read best on the plain background; the sky is Home's.
+        val plain = adding || tab == Tab.TIMETABLES
+        val dark = isSystemInDarkTheme()
         val phase = if (tab == Tab.TODAY) home?.phase ?: SkyPhase.NIGHT else SkyPhase.NIGHT
 
         // The status bar icons follow the sky behind them.
-        LaunchedEffect(phase.lightText) {
+        val lightIcons = if (plain) dark else phase.lightText
+        LaunchedEffect(lightIcons) {
             enableEdgeToEdge(
-                statusBarStyle = if (phase.lightText) SystemBarStyle.dark(TRANSPARENT)
+                statusBarStyle = if (lightIcons) SystemBarStyle.dark(TRANSPARENT)
                 else SystemBarStyle.light(TRANSPARENT, TRANSPARENT)
             )
         }
 
+        if (adding) {
+            Scaffold { padding -> Box(Modifier.padding(padding)) { ImportFlow(importing) } }
+            return
+        }
+
         Scaffold(
-            modifier = Modifier.background(skyBrush(phase)),
+            modifier = if (plain) Modifier.background(MaterialTheme.colorScheme.background) else Modifier.background(skyBrush(phase)),
             containerColor = Color.Transparent,
             bottomBar = {
                 NavigationBar {
@@ -117,6 +156,8 @@ class MainActivity : AppCompatActivity() {
         ) { padding ->
             if (tab == Tab.TODAY && home != null) {
                 HomeScreen(home, now, onPlace = { tab = Tab.TIMETABLES }, modifier = Modifier.padding(padding))
+            } else if (tab == Tab.TIMETABLES) {
+                Box(Modifier.padding(padding)) { TimetablesScreen(store, importing) }
             } else {
                 Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {
                     Text(stringResource(R.string.coming_later), color = Color.White)

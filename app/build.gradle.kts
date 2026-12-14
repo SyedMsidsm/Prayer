@@ -58,6 +58,9 @@ android {
         jvmTarget = "17"
     }
 
+    // The OCR dump reads the fixture pictures straight from the repo.
+    sourceSets.getByName("androidTest").assets.srcDir("../test-fixtures")
+
     buildFeatures {
         compose = true
     }

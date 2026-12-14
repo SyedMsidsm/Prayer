@@ -41,6 +41,16 @@ class Store(private val dir: File) {
         _state.value = load()
     }
 
+    /** Removes a place and its timetables. If it was the one in use, another takes over. */
+    @Synchronized
+    fun deletePlace(placeId: String) {
+        val (gone, left) = places().partition { it.id == placeId }
+        val next = if (gone.any { it.role == Role.MAIN }) left.firstOrNull() else null
+        write(placesFile, json.encodeToString(places, left.map { if (it.id == next?.id) it.copy(role = Role.MAIN) else it }))
+        _state.value.tables(placeId).forEach { delete(placeId, it.days.minOf { day -> day.date }) }
+        _state.value = load()
+    }
+
     @Synchronized
     fun save(table: Timetable) {
         val first = table.days.minOf { it.date }

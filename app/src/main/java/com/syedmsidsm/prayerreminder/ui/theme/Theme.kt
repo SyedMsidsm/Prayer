@@ -18,13 +18,13 @@ val Slate = Color(0xFF5B6280)
 private val Light = lightColorScheme(
     primary = Indigo, onPrimary = Mist, secondary = DawnText, onSecondary = Mist,
     background = Mist, onBackground = Ink, surface = Mist, onSurface = Ink, onSurfaceVariant = Slate,
-    surfaceContainer = Color.White, secondaryContainer = Color(0xFFE7E9F3), onSecondaryContainer = Indigo
+    surfaceContainer = Color.White, surfaceContainerHighest = Color.White, surfaceContainerHigh = Color.White, secondaryContainer = Color(0xFFE7E9F3), onSecondaryContainer = Indigo
 )
 
 private val Dark = darkColorScheme(
     primary = Dawn, onPrimary = Night, secondary = Dawn, onSecondary = Night,
     background = Night, onBackground = Mist, surface = Night, onSurface = Mist,
-    surfaceContainer = Night, secondaryContainer = Color(0xFF1E2650), onSecondaryContainer = Mist
+    surfaceContainer = Night, surfaceContainerHighest = Color(0xFF1E2650), surfaceContainerHigh = Color(0xFF1E2650), secondaryContainer = Color(0xFF1E2650), onSecondaryContainer = Mist
 )
 
 @Composable

@@ -133,7 +133,7 @@ Stops: before dawn `151C45, 2B2F66@62%, 6B4B78`; morning `CFE0F5, E6EEF8@60%, F4
 
 ### 3.1 OCR fixtures
 **Files:** `app/src/androidTest/.../DumpOcrTest.kt`; output `app/src/test/resources/ocr/<name>.json`; hand-written `test-fixtures/saff/{sharjah-dec-2023,dubai-jan,bhatkal-rajab-1448}.expected.json`.
-- [ ] Run on the `Medium_Phone` emulator (not the owner's phone) so JVM tests use real ML Kit tokens. Write the expected files from the images **before** writing the reader.
+- [x] Run on the `Medium_Phone` emulator (not the owner's phone) so JVM tests use real ML Kit tokens. Write the expected files from the images **before** writing the reader.
 
 ### 3.2 Table reader
 **Files:** `scan/{TableReader,ColumnGuess,RowMerge,DaysBuilder,OcrEngine}.kt`; test `ScanGoldenTest`.
@@ -147,17 +147,17 @@ fun readTable(tokens: List<OcrToken>): ScanTable?            // null = unreadabl
 fun merge(parts: List<ScanTable>): Pair<ScanTable, List<Flag>>
 fun buildDays(table: ScanTable, roles: List<ColumnRole>, firstDate: LocalDate): List<Day>
 ```
-- [ ] Header aliases include `fajir, shurooq, zuhr`. Dates: `01/12/2023`, `10 Dec`, `1 Jan`, bare `1`. Times: `7 AM`, `7:01 PM`, `5:40` (AM/PM from the column's role). The date column beats the weekday. Bhatkal format keeps `RJ 1` Hijri markers.
-- [ ] Golden tests: each of the four fixtures (Shawwal 1447 included) equals its expected file cell for cell; Dubai and Sharjah parts merge with duplicates dropped; a changed duplicate is flagged; an Eastern-Arabic-digit sheet returns null.
-- [ ] **Do not port** the old parser's calculator "repair", forced consecutive dates or forced Hijri numbering.
+- [x] Header aliases include `fajir, shurooq, zuhr`. Dates: `01/12/2023`, `10 Dec`, `1 Jan`, bare `1`. Times: `7 AM`, `7:01 PM`, `5:40` (AM/PM from the column's role). The date column beats the weekday. Bhatkal format keeps `RJ 1` Hijri markers.
+- [x] Golden tests: each of the four fixtures (Shawwal 1447 included) equals its expected file cell for cell; Dubai and Sharjah parts merge with duplicates dropped; a changed duplicate is flagged; an Eastern-Arabic-digit sheet returns null.
+- [x] **Do not port** the old parser's calculator "repair", forced consecutive dates or forced Hijri numbering.
 
 ### 3.3 Checks
 **Files:** `core/Validator.kt` (port `TimetableValidator`); test `ValidatorTest`.
 **Produces:** `validate(t: Timetable, bhatkal: Boolean = false): List<Flag>` (`Flag(date, field, value, suggestion, reason)`).
-- [ ] Tests: order with Isha past midnight; no gaps or duplicate dates; 28–31 days; >3 min off neighbours flagged, but not a zone's DST jump; UK summer times pass; wide ranges (Fajr 00:30–07:30, Sunrise 02:30–10:00, Dhuhr 11:00–14:30, Asr 12:30–19:30, Maghrib 14:30–23:59, Isha 16:00–02:00); tight Bhatkal ranges only when `bhatkal`.
+- [x] Tests: order with Isha past midnight; no gaps or duplicate dates; 28–31 days; >3 min off neighbours flagged, but not a zone's DST jump; UK summer times pass; wide ranges (Fajr 00:30–07:30, Sunrise 02:30–10:00, Dhuhr 11:00–14:30, Asr 12:30–19:30, Maghrib 14:30–23:59, Isha 16:00–02:00); tight Bhatkal ranges only when `bhatkal`.
 
 ### 3.4 Screens
-- [ ] `ui/importing/{Picker (several images), ColumnMap, Review, FixSheet, ManualEntry, ShareReceiver}`. Confirm place name, time zone (default phone's), first date incl. year. Saving replans alarms.
+- [x] `ui/importing/{Picker (several images), ColumnMap, Review, FixSheet, ManualEntry, ShareReceiver}`. Confirm place name, time zone (default phone's), first date incl. year. Saving replans alarms.
 
 ## Phase 4: Timetables and sharing
 

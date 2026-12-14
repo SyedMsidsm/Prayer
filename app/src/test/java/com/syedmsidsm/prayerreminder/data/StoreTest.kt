@@ -13,6 +13,16 @@ import java.io.File
 class StoreTest {
     @get:Rule val tmp = TemporaryFolder()
 
+    @Test fun deletingThePlaceInUseHandsOverAndRemovesItsTables() {
+        val store = Store(tmp.root)
+        store.savePlace(place("a", role = Role.HIDDEN)); store.savePlace(place("b"))
+        store.save(table(day("2026-03-24"), placeId = "b"))
+        store.deletePlace("b")
+        val reloaded = Store(tmp.root)
+        assertEquals(listOf("a" to Role.MAIN), reloaded.places().map { it.id to it.role })
+        assertEquals(0, reloaded.timetables("b").size)
+    }
+
     @Test fun twoPlacesSameMonthBothSurviveReload() {
         val store = Store(tmp.root)
         store.savePlace(place("a")); store.savePlace(place("b", role = Role.SECOND))
