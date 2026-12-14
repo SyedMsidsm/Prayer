@@ -120,4 +120,19 @@
     <string name="review_typing">اضغط على يوم واكتب أوقاته؛ 530 تعني 5:30. اكتمل %1$s من %2$s يومًا.</string>
     <string name="delete_question">أتحذف %1$s وجداوله؟</string>
     <string name="delete">احذف</string>
+    <string name="file_title">وصلك جدول</string>
+    <string name="file_bad_title">تعذّر فتح الملف</string>
+    <string name="file_bad_body">ليس جدولًا من صف أو أنه تالف. اطلب إرساله مرة أخرى.</string>
+    <string name="file_have_it">لديك هذا الجدول أو أحدث منه.</string>
+    <string name="add_timetable">+ أضف جدولًا</string>
+    <string name="add_file">ملف صف أرسله لك أحد</string>
+    <string name="add_official">استخدم جدول بهتكل الرسمي</string>
+    <string name="label_main">الأساسي</string>
+    <string name="label_second">الثاني</string>
+    <string name="label_hidden">غير معروض</string>
+    <string name="other_timetables">جداول أخرى</string>
+    <string name="valid_until">صالح حتى %1$s</string>
+    <string name="ended_on">انتهى في %1$s</string>
+    <string name="second_azan">تذكير الأذان لـ %1$s</string>
+    <string name="send">أرسل إلى العائلة</string>
 </resources>

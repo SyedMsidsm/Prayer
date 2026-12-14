@@ -112,4 +112,19 @@
     <string name="review_typing">دن دبا کر اوقات لکھیں؛ 530 کا مطلب 5:30 ہے۔ %2$s میں سے %1$s دن مکمل۔</string>
     <string name="delete_question">%1$s اور اس کے ٹائم ٹیبل حذف کریں؟</string>
     <string name="delete">حذف کریں</string>
+    <string name="file_title">ٹائم ٹیبل موصول ہوا</string>
+    <string name="file_bad_title">یہ فائل نہیں کھل سکی</string>
+    <string name="file_bad_body">یہ صف کا ٹائم ٹیبل نہیں، یا خراب ہے۔ دوبارہ بھیجنے کو کہیں۔</string>
+    <string name="file_have_it">یہ یا اس سے نیا ٹائم ٹیبل آپ کے پاس پہلے سے ہے۔</string>
+    <string name="add_timetable">+ ٹائم ٹیبل شامل کریں</string>
+    <string name="add_file">کسی کی بھیجی ہوئی صف فائل</string>
+    <string name="add_official">بھٹکل کا سرکاری ٹائم ٹیبل استعمال کریں</string>
+    <string name="label_main">مرکزی</string>
+    <string name="label_second">دوسرا</string>
+    <string name="label_hidden">پوشیدہ</string>
+    <string name="other_timetables">دیگر ٹائم ٹیبل</string>
+    <string name="valid_until">%1$s تک کارآمد</string>
+    <string name="ended_on">%1$s کو ختم ہوا</string>
+    <string name="second_azan">%1$s کے لیے اذان کی یاد دہانی</string>
+    <string name="send">گھر والوں کو بھیجیں</string>
 </resources>

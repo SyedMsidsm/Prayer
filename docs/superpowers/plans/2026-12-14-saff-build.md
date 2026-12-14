@@ -1,6 +1,6 @@
 # Saff (صف) Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: superpowers:executing-plans. Work one phase at a time and stop for the owner's OK after each. Steps use checkboxes.
+> **For agentic workers:** REQUIRED SUB-SKILL: superpowers:executing-plans. Work one phase at a time. (15 Dec 2026: the owner asked to run phases 4 to 8 without stopping, with permission to commit and push.) Steps use checkboxes.
 
 **Goal:** Rebuild Prayer Reminder as Saff: any masjid's timetable, two places, new identity, opt-in official Bhatkal updates.
 
@@ -14,7 +14,7 @@
 
 - App ID and namespace `com.syedmsidsm.prayerreminder`; minSdk 26, targetSdk 35; `versionName 4.0.0`, `versionCode 7`.
 - A reminder never fires at a wrong time and never silently fails to fire. No value is ever invented or silently "repaired".
-- No internet permission until Phase 7; after that, only HTTPS GETs of public files, only while the switch is on.
+- No internet permission until Phase 7; after that, only HTTPS GETs of public files. `index.json` is checked daily for everyone (app updates); timetable files are fetched only while the switch is on or the person taps "Update now".
 - English, Arabic, Urdu, full RTL, Western digits. Every new string goes in all three.
 - Times shown in the place's zone, labelled when it differs from the phone's.
 - Colours: Indigo `#23306B`, Night `#121833`, Dawn `#F2A65A` (only on dark), Dawn Text `#A65A14`, Mist `#F4F5F9`, Ink `#161B33`, Slate `#5B6280`.
@@ -163,8 +163,8 @@ fun buildDays(table: ScanTable, roles: List<ColumnRole>, firstDate: LocalDate): 
 
 **Owner tries:** add a second place; send a timetable to family.
 
-- [ ] **4.1** `ui/timetables/TimetablesScreen.kt` from `timetables-v2.html`: Main/Second/Not shown labels, official card (with "A corrected version is available · Use it" on `OFFER`), second-place azan switch, other timetables with delete, "+ Add a timetable" sheet. Ending notice: "<Place> timetable ends in 3 days".
-- [ ] **4.2** `core/TimetableFile.kt` (replaces `FamilyShare`'s parsing): `encode(t): String`, `decode(text): Result<Timetable>`, `shouldReplace(existing: Timetable?, incoming: Timetable): Replace { YES, NO, OFFER }`. Tests (port `FamilyShareTest`): v1 `.prtt` imports as a "mine" Bhatkal place; official id attaches to the official place; higher revision replaces; lower never; higher over a user-edited one returns `OFFER`; files over 1 MB or with bad values are refused.
+- [x] **4.1** `ui/timetables/TimetablesScreen.kt` from `timetables-v2.html`: Main/Second/Not shown labels, official card (with "A corrected version is available · Use it" on `OFFER`), second-place azan switch, other timetables with delete, "+ Add a timetable" sheet. (Built without the "corrected version" offer: nothing in the app edits a saved month, so it can never arise.) Ending notice: "<Place> timetable ends in 3 days".
+- [x] **4.2** `core/TimetableFile.kt` (replaces `FamilyShare`'s parsing): `encode(t): String`, `decode(text): Result<Timetable>`, `shouldReplace(existing: Timetable?, incoming: Timetable): Replace { YES, NO, OFFER }`. Tests (port `FamilyShareTest`): v1 `.prtt` imports as a "mine" Bhatkal place; official id attaches to the official place; higher revision replaces; lower never; higher over a user-edited one returns `OFFER`; files over 1 MB or with bad values are refused.
 
 ## Phase 5: Settings, onboarding, reliability
 
@@ -186,8 +186,13 @@ fun buildDays(table: ScanTable, roles: List<ColumnRole>, firstDate: LocalDate): 
 **Owner tries:** publish a month, watch the phone pick it up.
 
 - [ ] **7.1** With OK: public repo `SyedMsidsm/saff-timetables`: `index.json` = `{"places":[{"id":"bhatkal-official","name":"Bhatkal","timeZone":"Asia/Kolkata","tables":[{"file":"bhatkal/2026-12-10.prtt","firstDate":"2026-12-10","lastDate":"2027-01-08","revision":1}]}],"app":{"versionCode":7,"url":"…/releases"}}`. Write the owner a plain publishing guide.
-- [ ] **7.2** `sync/OfficialSync.kt`: daily WorkManager job (network, battery not low), `HttpURLConnection`, HTTPS only, size cap, same validator, `shouldReplace`, replan, "New Bhatkal timetable ready". Failures silent, retried next day. Manifest gains INTERNET; the job is cancelled when the switch is off.
-- [ ] Tests with a fake fetcher: new month saved; invalid, oversize or unknown-place files rejected; switch off = no fetch; "new version" note only for a higher `versionCode`.
+- [ ] **7.2** `sync/OfficialSync.kt`: daily WorkManager job (network, battery not low), `HttpURLConnection`, HTTPS only, size cap, same validator, `shouldReplace`, replan, "New Bhatkal timetable ready". Failures silent, retried next day. Manifest gains INTERNET. The daily job always runs; the switch only controls automatic timetable downloads.
+- [ ] **7.3 Update prompts** (owner's decision, 15 Dec 2026). `index.json` `app` gains `"urgent": true|false`. Nothing here blocks prayer times or reminders; prompts stop as soon as the person has updated.
+  - Normal app update: popup once per app open (**Update** / **Later**), plus one silent notification a day after Dhuhr.
+  - Urgent app update: notification every 3 hours (none between Isha and Fajr), popup without **Later** (still closes if the download cannot start).
+  - New official timetable counts as urgent, only for people who use the Bhatkal official timetable. Switch off or download failed: same urgent prompts, **Update now** fetches it in the app. Switch on and downloaded: one "New Bhatkal timetable ready, already in use" notification, nothing repeats.
+  - App **Update** opens the download link; the person taps Install.
+- [ ] Tests with a fake fetcher: new month saved; invalid, oversize or unknown-place files rejected; switch off = no timetable fetch; urgent and normal prompt times; no prompts for people not using the official timetable; "new version" note only for a higher `versionCode`.
 - [ ] Onboarding step and Timetables switch.
 
 ## Phase 8: Polish and release

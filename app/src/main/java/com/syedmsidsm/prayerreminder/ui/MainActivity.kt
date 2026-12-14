@@ -88,15 +88,17 @@ class MainActivity : AppCompatActivity() {
         takeShared(intent)
     }
 
-    /** Pictures shared to Saff from WhatsApp or the gallery. */
+    /** Pictures shared to Saff, or a timetable file opened with it. */
     private fun takeShared(intent: Intent) {
         val uris = when (intent.action) {
             Intent.ACTION_SEND -> listOfNotNull(IntentCompat.getParcelableExtra(intent, Intent.EXTRA_STREAM, Uri::class.java))
             Intent.ACTION_SEND_MULTIPLE ->
                 IntentCompat.getParcelableArrayListExtra(intent, Intent.EXTRA_STREAM, Uri::class.java).orEmpty()
+            Intent.ACTION_VIEW -> listOfNotNull(intent.data)
             else -> emptyList()
         }
-        importing.read(uris)
+        if (uris.isEmpty()) return
+        if (intent.type?.startsWith("image/") == true) importing.read(uris) else importing.openFile(uris.first())
     }
 
     @Composable

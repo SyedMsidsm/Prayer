@@ -104,8 +104,52 @@ fun ImportFlow(model: ImportViewModel) {
             Step.COLUMNS -> Columns(model)
             Step.DETAILS -> Details(model)
             Step.REVIEW -> Review(model)
+            Step.FILE -> Received(model)
             Step.CLOSED -> {}
         }
+    }
+}
+
+@Composable
+private fun RoleChoice(model: ImportViewModel) = Column {
+    listOf(Role.MAIN to R.string.role_main, Role.SECOND to R.string.role_second, Role.HIDDEN to R.string.role_hidden)
+        .forEach { (role, label) ->
+            Row(
+                Modifier.fillMaxWidth().clickable { model.role = role }.heightIn(min = 48.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                RadioButton(model.role == role, onClick = null)
+                Spacer(Modifier.width(10.dp))
+                Text(stringResource(label))
+            }
+        }
+}
+
+/** A file someone sent: say whose and which dates, then ask. */
+@Composable
+private fun ColumnScope.Received(model: ImportViewModel) {
+    val table = model.incoming
+    if (table == null) {
+        Title(R.string.file_bad_title)
+        Text(stringResource(R.string.file_bad_body))
+        return
+    }
+    val locale = LocalConfiguration.current.locales[0]
+    val format = DateTimeFormatter.ofPattern("d MMMM yyyy", locale)
+    val dates = table.days.map { LocalDate.parse(it.date) }
+    Title(R.string.file_title)
+    Text(table.placeName, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+    Text("${dates.min().format(format)} – ${dates.max().format(format)}")
+    Text(table.timeZone, fontSize = 12.sp)
+    Spacer(Modifier.height(16.dp))
+    if (!model.wouldAdd(table)) {
+        Text(stringResource(R.string.file_have_it))
+        return
+    }
+    if (model.placeFor(table) == null) RoleChoice(model)
+    Spacer(Modifier.weight(1f))
+    Button(onClick = model::saveFile, Modifier.fillMaxWidth().padding(vertical = 10.dp)) {
+        Text(stringResource(R.string.save_timetable))
     }
 }
 
@@ -212,19 +256,7 @@ private fun ColumnScope.Details(model: ImportViewModel) {
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
             )
         }
-        Column {
-            listOf(Role.MAIN to R.string.role_main, Role.SECOND to R.string.role_second, Role.HIDDEN to R.string.role_hidden)
-                .forEach { (role, label) ->
-                    Row(
-                        Modifier.fillMaxWidth().clickable { model.role = role }.heightIn(min = 48.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        RadioButton(model.role == role, onClick = null)
-                        Spacer(Modifier.width(10.dp))
-                        Text(stringResource(label))
-                    }
-                }
-        }
+        RoleChoice(model)
     }
     Button(
         onClick = model::review, Modifier.fillMaxWidth().padding(vertical = 10.dp),

@@ -25,12 +25,21 @@ import com.syedmsidsm.prayerreminder.scan.guessPlace
 import com.syedmsidsm.prayerreminder.scan.merge
 import com.syedmsidsm.prayerreminder.scan.readTable
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import java.io.ByteArrayOutputStream
+import java.io.InputStream
+import com.syedmsidsm.prayerreminder.core.MAX_FILE_BYTES
+import com.syedmsidsm.prayerreminder.core.OFFICIAL_ID
+import com.syedmsidsm.prayerreminder.core.Replace
+import com.syedmsidsm.prayerreminder.core.decode
+import com.syedmsidsm.prayerreminder.core.shouldReplace
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.ZoneId
 
-enum class Step { CLOSED, READING, UNREADABLE, COLUMNS, DETAILS, REVIEW }
+enum class Step { CLOSED, READING, UNREADABLE, COLUMNS, DETAILS, REVIEW, FILE }
 
 /** One timetable on its way in, from pictures or typed. Survives turning the phone. */
 class ImportViewModel(app: Application) : AndroidViewModel(app) {
@@ -48,6 +57,8 @@ class ImportViewModel(app: Application) : AndroidViewModel(app) {
     var dayCount by mutableStateOf(30)                  // typing only
     var role by mutableStateOf(Role.MAIN)
     var days by mutableStateOf<List<Day>>(emptyList())
+        private set
+    var incoming by mutableStateOf<Timetable?>(null)    // from a .prtt file; null = not one of ours
         private set
     private var pictureFlags = emptyList<Flag>()
     private var job: Job? = null
@@ -82,6 +93,67 @@ class ImportViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /** A timetable someone sent. Nothing is saved until the person says so. */
+    fun openFile(uri: Uri) {
+        reset()
+        step = Step.READING
+        job = viewModelScope.launch {
+            val read = withContext(Dispatchers.IO) {
+                runCatching {
+                    getApplication<Application>().contentResolver.openInputStream(uri)!!.use { input ->
+                        // One byte past the limit is enough to know it is too big.
+                        decode(String(input.readUpTo(MAX_FILE_BYTES + 1))).getOrThrow()
+                    }
+                }.onFailure { Log.w("Import", "Not a timetable file", it) }.getOrNull()
+            }
+            incoming = read
+            if (read != null) {
+                name = read.placeName
+                zone = read.timeZone
+                role = Role.SECOND.takeIf { store.places().any { p -> p.role == Role.MAIN } } ?: Role.MAIN
+            }
+            step = Step.FILE
+        }
+    }
+
+    private fun InputStream.readUpTo(limit: Int): ByteArray {
+        val out = ByteArrayOutputStream()
+        val buffer = ByteArray(8192)
+        while (out.size() < limit) {
+            val n = read(buffer)
+            if (n < 0) break
+            out.write(buffer, 0, n)
+        }
+        return out.toByteArray()
+    }
+
+    /** The place a received file belongs to, if it is already here. */
+    fun placeFor(table: Timetable): Place? =
+        if (table.placeId == OFFICIAL_ID) store.places().firstOrNull { it.id == OFFICIAL_ID }
+        else store.places().firstOrNull { it.source == Source.MINE && (it.id == table.placeId || it.name.equals(table.placeName, true)) }
+
+    /** False when what is saved is the same or newer. */
+    fun wouldAdd(table: Timetable): Boolean {
+        val id = placeFor(table)?.id ?: return true
+        val first = table.days.minOf { it.date }
+        val existing = store.timetables(id).firstOrNull { t -> t.days.minOf { it.date } == first }
+        // shortcut: a user-edited month is simply kept; nothing in the app edits saved months yet.
+        return shouldReplace(existing, table.copy(placeId = id)) == Replace.YES
+    }
+
+    fun saveFile() {
+        val table = incoming ?: return close()
+        val now = System.currentTimeMillis()
+        val old = placeFor(table)
+        val place = old ?: Place(
+            table.placeId.takeIf { it != OFFICIAL_ID } ?: OFFICIAL_ID, table.placeName, table.timeZone,
+            if (table.placeId == OFFICIAL_ID) Source.OFFICIAL else Source.MINE, role
+        )
+        store.save(table.copy(placeId = place.id, importedAt = now))
+        if (old == null) store.savePlace(place)
+        close()
+    }
+
     fun typeIn() {
         reset()
         firstDate = LocalDate.now().withDayOfMonth(1)
@@ -98,6 +170,7 @@ class ImportViewModel(app: Application) : AndroidViewModel(app) {
         roles = emptyList()
         days = emptyList()
         pictureFlags = emptyList()
+        incoming = null
         name = ""
         zone = ZoneId.systemDefault().id
         role = Role.MAIN
