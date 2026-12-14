@@ -13,8 +13,8 @@ android {
         applicationId = "com.syedmsidsm.prayerreminder"
         minSdk = 26
         targetSdk = 35
-        versionCode = 6
-        versionName = "3.0.0"
+        versionCode = 7
+        versionName = "4.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -23,10 +23,21 @@ android {
         noCompress += listOf("mp3", "wav")
     }
 
+    // The permanent release key lives outside the repo. Without it the release APK stays unsigned.
+    val keystore = System.getenv("KEYSTORE_FILE")
+    if (!keystore.isNullOrEmpty()) {
+        signingConfigs.create("release") {
+            storeFile = file(keystore)
+            storePassword = System.getenv("KEYSTORE_PASSWORD")
+            keyAlias = "saff"
+            keyPassword = System.getenv("KEYSTORE_PASSWORD")
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = true
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.findByName("release")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"

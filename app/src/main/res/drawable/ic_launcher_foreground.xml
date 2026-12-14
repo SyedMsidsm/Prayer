@@ -1,108 +1,21 @@
-<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from design/saff/kit. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp"
-    android:height="108dp"
-    android:viewportWidth="108"
-    android:viewportHeight="108">
-
-    <!-- Perfectly centered & scaled inside Android Adaptive Icon 66dp-72dp Safe Zone for Samsung One UI & Pixel launchers -->
-    <group
-        android:translateX="54"
-        android:translateY="54"
-        android:scaleX="0.225"
-        android:scaleY="0.225">
-
-        <group
-            android:translateX="-400"
-            android:translateY="-315">
-
-            <!-- Soft Radiant Dawn Glow behind Central Dome -->
-            <path
-                android:fillColor="#26FFBF1F"
-                android:pathData="M 400,340 m -115,0 a 115,115 0 1,0 230,0 a 115,115 0 1,0 -230,0" />
-
-            <!-- Base Platform -->
-            <path
-                android:fillColor="#FF0C1A22"
-                android:pathData="M 258,441 L 542,441 L 542,463 L 258,463 Z" />
-
-            <!-- Left Minaret Body -->
-            <path
-                android:fillColor="#FF0F2430"
-                android:pathData="M 274,270 L 290,270 L 290,442 L 274,442 Z" />
-
-            <!-- Right Minaret Body -->
-            <path
-                android:fillColor="#FF0F2430"
-                android:pathData="M 510,270 L 526,270 L 526,442 L 510,442 Z" />
-
-            <!-- Minaret Gold Balconies -->
-            <path
-                android:fillColor="#FFFFBF1F"
-                android:pathData="M 270,308 L 292,308 L 292,315 L 270,315 Z" />
-            <path
-                android:fillColor="#FFFFBF1F"
-                android:pathData="M 507,308 L 529,308 L 529,315 L 507,315 Z" />
-
-            <!-- Minaret Gold Spires -->
-            <path
-                android:fillColor="#FFFFBF1F"
-                android:pathData="M 274,270 L 281,243 L 288,270 Z" />
-            <path
-                android:fillColor="#FFFFBF1F"
-                android:pathData="M 279,221 L 283,221 L 283,243 L 279,243 Z" />
-
-            <path
-                android:fillColor="#FFFFBF1F"
-                android:pathData="M 511,270 L 518,243 L 526,270 Z" />
-            <path
-                android:fillColor="#FFFFBF1F"
-                android:pathData="M 516,221 L 520,221 L 520,243 L 516,243 Z" />
-
-            <!-- Main Central Mosque Dome -->
-            <path
-                android:fillColor="#FF14303C"
-                android:strokeColor="#FF1F5368"
-                android:strokeWidth="1.5"
-                android:pathData="M 310,441 C 310,340 360,282 400,243 C 440,282 490,340 490,441 Z" />
-
-            <!-- Illuminated Sanctuary Window Halo -->
-            <path
-                android:fillColor="#4DFFE58A"
-                android:pathData="M 400,392 m -46,0 a 46,46 0 1,0 92,0 a 46,46 0 1,0 -92,0" />
-
-            <!-- Arched Sanctuary Window -->
-            <path
-                android:fillColor="#FFFFE58A"
-                android:pathData="M 389,411 V 384 A 11,11 0 0,1 411,384 V 411 Z" />
-
-            <!-- Central Dome Finial -->
-            <path
-                android:fillColor="#FFFFBF1F"
-                android:pathData="M 396,215 L 404,215 L 404,243 L 396,243 Z" />
-            <path
-                android:fillColor="#FFFFBF1F"
-                android:pathData="M 400,211 m -7,0 a 7,7 0 1,0 14,0 a 7,7 0 1,0 -14,0" />
-
-            <!-- Golden Crescent Moon -->
-            <path
-                android:fillColor="#FFFFBF1F"
-                android:pathData="M 420.09,195.11 A 19,19 0 1,1 409.83,166.92 A 15,15 0 0,0 420.09,195.11 Z" />
-
-            <!-- Celestial Stars -->
-            <path
-                android:fillColor="#FFFFFFFF"
-                android:pathData="M 348,188 m -3,0 a 3,3 0 1,0 6,0 a 3,3 0 1,0 -6,0" />
-            <path
-                android:fillColor="#FFFFFFFF"
-                android:pathData="M 329,226 m -3.5,0 a 3.5,3.5 0 1,0 7,0 a 3.5,3.5 0 1,0 -7,0" />
-            <path
-                android:fillColor="#FFFFE58A"
-                android:pathData="M 451,181 m -4,0 a 4,4 0 1,0 8,0 a 4,4 0 1,0 -8,0" />
-            <path
-                android:fillColor="#FFFFE58A"
-                android:pathData="M 470,211 m -5,0 a 5,5 0 1,0 10,0 a 5,5 0 1,0 -10,0" />
-
-        </group>
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <group android:pivotX="128" android:pivotY="138.25" android:scaleX="0.2817" android:scaleY="0.2817" android:translateX="-74" android:translateY="-85.75">
+        <path android:fillColor="#F4F5F9"
+            android:pathData="M22.25 150 A33.75 33.75 0 0 0 56 183.75 L56 168.25 A18.25 18.25 0 0 1 37.75 150 Z"/>
+        <path android:fillColor="#F4F5F9"
+            android:pathData="M22.25 150a7.75 7.75 0 1 0 15.5 0a7.75 7.75 0 1 0 -15.5 0Z"/>
+        <path android:fillColor="#F4F5F9"
+            android:pathData="M55.5 168.25h134.5v15.5h-134.5Z"/>
+        <path android:fillColor="#F4F5F9" android:fillType="evenOdd"
+            android:pathData="M173.0 130.25 H207.0 A26.75 26.75 0 0 1 233.75 157.0 V157.0 A26.75 26.75 0 0 1 207.0 183.75 H173.0 A26.75 26.75 0 0 1 146.25 157.0 V157.0 A26.75 26.75 0 0 1 173.0 130.25 Z M173.0 145.75 H207.0 A11.25 11.25 0 0 1 218.25 157.0 V157.0 A11.25 11.25 0 0 1 207.0 168.25 H173.0 A11.25 11.25 0 0 1 161.75 157.0 V157.0 A11.25 11.25 0 0 1 173.0 145.75 Z"/>
+        <path android:fillColor="#F4F5F9"
+            android:pathData="M131 148.25h0a7.75 7.75 0 0 1 7.75 7.75v20a7.75 7.75 0 0 1 -7.75 7.75h0a7.75 7.75 0 0 1 -7.75 -7.75v-20a7.75 7.75 0 0 1 7.75 -7.75Z"/>
+        <path android:fillColor="#F4F5F9" android:fillType="evenOdd"
+            android:pathData="M58.25 156 A27.75 27.75 0 1 0 113.75 156 A27.75 27.75 0 1 0 58.25 156 Z M73.75 156 A12.25 12.25 0 1 0 98.25 156 A12.25 12.25 0 1 0 73.75 156 Z"/>
+        <path android:fillColor="#F2A65A"
+            android:pathData="M74 104a12 12 0 1 0 24 0a12 12 0 1 0 -24 0Z"/>
     </group>
 </vector>
