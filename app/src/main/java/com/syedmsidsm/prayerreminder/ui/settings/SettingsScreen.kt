@@ -219,8 +219,7 @@ private fun Voice(now: VoiceSettings, change: ((VoiceSettings) -> VoiceSettings)
             }
         }
         TextButton(onClick = {
-            val word = mapOf("en" to "english", "ar" to "arabic", "ur" to "urdu")[now.language]
-            play("audio/samples/how-it-sounds-$word-asr.mp3")
+            play("audio/voice-pack-preview/${now.language}/before_azan_asr_15.mp3")
         }) { Text(stringResource(R.string.hear_it), fontSize = 16.sp) }
     }
 
