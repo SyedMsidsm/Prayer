@@ -1,6 +1,7 @@
 package com.syedmsidsm.prayerreminder.data
 
 import com.syedmsidsm.prayerreminder.core.JamaatRule
+import com.syedmsidsm.prayerreminder.core.defaultRule
 import com.syedmsidsm.prayerreminder.core.Role
 import com.syedmsidsm.prayerreminder.core.place
 import com.syedmsidsm.prayerreminder.ui.settings.Maker
@@ -36,4 +37,11 @@ class SettingsTest {
         assertEquals(Maker.OPPO, Maker.of("OnePlus"))
         assertEquals(Maker.OTHER, Maker.of("Google"))
     }
+
+    @Test fun jamaatDefaultsFollowTheMasjid() {
+        assertEquals(JamaatRule.AfterAzan(20), defaultRule("FAJR"))
+        assertEquals(JamaatRule.AfterAzan(5), defaultRule("MAGHRIB"))
+        assertEquals(JamaatRule.AfterAzan(15), defaultRule("ASR"))
+    }
 }
+

@@ -6,6 +6,7 @@ import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
@@ -18,6 +19,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Card
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
@@ -47,6 +49,7 @@ import com.syedmsidsm.prayerreminder.R
 import com.syedmsidsm.prayerreminder.core.JamaatRule
 import com.syedmsidsm.prayerreminder.core.Kind
 import com.syedmsidsm.prayerreminder.core.Place
+import com.syedmsidsm.prayerreminder.core.defaultRule
 import com.syedmsidsm.prayerreminder.core.Prayer
 import com.syedmsidsm.prayerreminder.core.ReminderSettings
 import com.syedmsidsm.prayerreminder.core.Role
@@ -76,16 +79,18 @@ fun SettingsScreen(store: Store, page: SettingsPage, go: (SettingsPage) -> Unit)
 
     Column(
         Modifier.fillMaxSize().imePadding().verticalScroll(rememberScrollState()).padding(20.dp),
-        Arrangement.spacedBy(8.dp)
+        Arrangement.spacedBy(14.dp)
     ) {
         if (page != SettingsPage.MENU) TextButton(onClick = { go(SettingsPage.MENU) }) { Text(stringResource(R.string.back)) }
         when (page) {
             SettingsPage.MENU -> {
-                Heading(R.string.language)
-                Chips {
-                    val current = LocalConfiguration.current.locales[0].language
-                    LANGUAGES.forEach { (code, name) ->
-                        FilterChip(current == code, onClick = { setLanguage(store, code) }, label = { Text(name) })
+                Group {
+                    Heading(R.string.language)
+                    Chips {
+                        val current = LocalConfiguration.current.locales[0].language
+                        LANGUAGES.forEach { (code, name) ->
+                            FilterChip(current == code, onClick = { setLanguage(store, code) }, label = { Text(name, fontSize = 16.sp) })
+                        }
                     }
                 }
                 Entry(R.string.settings_reminders) { go(SettingsPage.REMINDERS) }
@@ -101,7 +106,7 @@ fun SettingsScreen(store: Store, page: SettingsPage, go: (SettingsPage) -> Unit)
             }
             SettingsPage.JAMAAT -> Jamaat(store, stored.places)
             SettingsPage.RELIABILITY -> {
-                Heading(R.string.settings_reliability)
+                Text(stringResource(R.string.settings_reliability), fontSize = 22.sp, fontWeight = FontWeight.Bold)
                 ReliabilityList(store)
             }
         }
@@ -109,41 +114,49 @@ fun SettingsScreen(store: Store, page: SettingsPage, go: (SettingsPage) -> Unit)
 }
 
 @Composable
-private fun Heading(id: Int) = Text(stringResource(id), Modifier.padding(top = 8.dp), fontSize = 18.sp, fontWeight = FontWeight.Bold)
+private fun Heading(id: Int) = Text(stringResource(id), fontSize = 18.sp, fontWeight = FontWeight.Bold)
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun Chips(content: @Composable () -> Unit) = FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { content() }
 
 @Composable
-private fun Entry(label: Int, open: () -> Unit) = Column(Modifier.fillMaxWidth().clickable(onClick = open)) {
-    Text(stringResource(label), Modifier.padding(vertical = 16.dp), fontSize = 16.sp)
-    HorizontalDivider()
+private fun Entry(label: Int, open: () -> Unit) = Card(Modifier.fillMaxWidth().clickable(onClick = open)) {
+    Text(stringResource(label), Modifier.padding(horizontal = 20.dp, vertical = 22.dp), fontSize = 18.sp, fontWeight = FontWeight.Medium)
 }
+
+/** One topic in one white card, so each page reads as a few clear blocks. */
+@Composable
+private fun Group(content: @Composable ColumnScope.() -> Unit) =
+    Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(16.dp), Arrangement.spacedBy(10.dp), content = content) }
 
 @Composable
 private fun Toggle(label: Int, on: Boolean, change: (Boolean) -> Unit) = Row(verticalAlignment = Alignment.CenterVertically) {
-    Text(stringResource(label), Modifier.weight(1f))
+    Text(stringResource(label), Modifier.weight(1f), fontSize = 16.sp)
     Switch(on, change)
 }
 
 @Composable
 private fun Minutes(label: Int, choices: List<Int>, chosen: Set<Int>, change: (Set<Int>) -> Unit) {
-    Heading(label)
-    Chips {
-        choices.forEach { m ->
-            FilterChip(
-                m in chosen, onClick = { change(if (m in chosen) chosen - m else chosen + m) },
-                label = { Text(stringResource(R.string.minutes, "$m")) }
-            )
+    Group {
+        Heading(label)
+        Chips {
+            choices.forEach { m ->
+                FilterChip(
+                    m in chosen, onClick = { change(if (m in chosen) chosen - m else chosen + m) },
+                    label = { Text(stringResource(R.string.minutes, "$m"), fontSize = 16.sp) }
+                )
+            }
         }
     }
 }
 
 @Composable
 private fun Reminders(now: ReminderSettings, change: ((ReminderSettings) -> ReminderSettings) -> Unit) {
-    Toggle(R.string.remind_at_azan, now.atAzan) { on -> change { it.copy(atAzan = on) } }
-    Toggle(R.string.remind_sunrise, now.sunriseAt) { on -> change { it.copy(sunriseAt = on) } }
+    Group {
+        Toggle(R.string.remind_at_azan, now.atAzan) { on -> change { it.copy(atAzan = on) } }
+        Toggle(R.string.remind_sunrise, now.sunriseAt) { on -> change { it.copy(sunriseAt = on) } }
+    }
     Minutes(R.string.remind_before_azan, listOf(5, 10, 15, 20, 30), now.beforeAzan) { set ->
         change { it.copy(beforeAzan = set) }
     }
@@ -154,25 +167,27 @@ private fun Reminders(now: ReminderSettings, change: ((ReminderSettings) -> Remi
         change { it.copy(beforeJamaat = set) }
     }
 
-    Heading(R.string.remind_each)
-    val kinds = listOf(
-        Kind.BEFORE_AZAN to R.string.col_before_azan, Kind.AT_AZAN to R.string.col_azan,
-        Kind.BEFORE_JAMAAT to R.string.col_before_jamaat
-    )
-    Row {
-        Spacer(Modifier.weight(1.2f))
-        kinds.forEach { Text(stringResource(it.second), Modifier.weight(1f), fontSize = 11.sp, textAlign = TextAlign.Center) }
-    }
-    JAMAAT_KEYS.forEach { key ->
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                if (key == "JUMUAH") stringResource(R.string.prayer_jumuah) else prayerName(Prayer.valueOf(key), false),
-                Modifier.weight(1.2f)
-            )
-            kinds.forEach { (kind, _) ->
-                val id = "$key|${kind.name}"
-                Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-                    Checkbox(id !in now.off, onCheckedChange = { on -> change { it.copy(off = if (on) it.off - id else it.off + id) } })
+    Group {
+        Heading(R.string.remind_each)
+        val kinds = listOf(
+            Kind.BEFORE_AZAN to R.string.col_before_azan, Kind.AT_AZAN to R.string.col_azan,
+            Kind.BEFORE_JAMAAT to R.string.col_before_jamaat
+        )
+        Row {
+            Spacer(Modifier.weight(1.2f))
+            kinds.forEach { Text(stringResource(it.second), Modifier.weight(1f), fontSize = 13.sp, textAlign = TextAlign.Center) }
+        }
+        JAMAAT_KEYS.forEach { key ->
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    if (key == "JUMUAH") stringResource(R.string.prayer_jumuah) else prayerName(Prayer.valueOf(key), false),
+                    Modifier.weight(1.2f), fontSize = 16.sp
+                )
+                kinds.forEach { (kind, _) ->
+                    val id = "$key|${kind.name}"
+                    Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                        Checkbox(id !in now.off, onCheckedChange = { on -> change { it.copy(off = if (on) it.off - id else it.off + id) } })
+                    }
                 }
             }
         }
@@ -193,31 +208,35 @@ private fun Voice(now: VoiceSettings, change: ((VoiceSettings) -> VoiceSettings)
         }
     }
 
-    Toggle(R.string.voice_on, now.enabled) { on -> change { it.copy(enabled = on) } }
+    Group { Toggle(R.string.voice_on, now.enabled) { on -> change { it.copy(enabled = on) } } }
     if (!now.enabled) return
 
-    Heading(R.string.voice_language)
-    Chips {
-        LANGUAGES.forEach { (code, name) ->
-            FilterChip(now.language == code, onClick = { change { it.copy(language = code) } }, label = { Text(name) })
+    Group {
+        Heading(R.string.voice_language)
+        Chips {
+            LANGUAGES.forEach { (code, name) ->
+                FilterChip(now.language == code, onClick = { change { it.copy(language = code) } }, label = { Text(name, fontSize = 16.sp) })
+            }
+        }
+        TextButton(onClick = {
+            val word = mapOf("en" to "english", "ar" to "arabic", "ur" to "urdu")[now.language]
+            play("audio/samples/how-it-sounds-$word-asr.mp3")
+        }) { Text(stringResource(R.string.hear_it), fontSize = 16.sp) }
+    }
+
+    Group {
+        Heading(R.string.voice_at_azan)
+        Chips {
+            listOf("speech_only" to R.string.azan_speech, "azan_only" to R.string.azan_only, "both" to R.string.azan_both)
+                .forEach { (value, label) ->
+                    FilterChip(
+                        now.atAzan == value, onClick = { change { it.copy(atAzan = value) } },
+                        label = { Text(stringResource(label), fontSize = 16.sp) }
+                    )
+                }
         }
     }
-    TextButton(onClick = {
-        val word = mapOf("en" to "english", "ar" to "arabic", "ur" to "urdu")[now.language]
-        play("audio/samples/how-it-sounds-$word-asr.mp3")
-    }) { Text(stringResource(R.string.hear_it)) }
-
-    Heading(R.string.voice_at_azan)
-    Chips {
-        listOf("speech_only" to R.string.azan_speech, "azan_only" to R.string.azan_only, "both" to R.string.azan_both)
-            .forEach { (value, label) ->
-                FilterChip(
-                    now.atAzan == value, onClick = { change { it.copy(atAzan = value) } },
-                    label = { Text(stringResource(label)) }
-                )
-            }
-    }
-    if (now.atAzan != "speech_only") {
+    if (now.atAzan != "speech_only") Group {
         Heading(R.string.voice_reciter)
         // Proper names; tapping one plays a few seconds of it.
         Chips {
@@ -226,14 +245,16 @@ private fun Voice(now: VoiceSettings, change: ((VoiceSettings) -> VoiceSettings)
                     FilterChip(now.reciter == id, onClick = {
                         change { it.copy(reciter = id) }
                         play("audio/azan/${id}_sample.mp3")
-                    }, label = { Text(name) })
+                    }, label = { Text(name, fontSize = 16.sp) })
                 }
         }
         Toggle(R.string.voice_short_azan, now.shortAzan) { on -> change { it.copy(shortAzan = on) } }
     }
-    Toggle(R.string.voice_dua, now.dua) { on -> change { it.copy(dua = on) } }
-    Toggle(R.string.voice_chime, now.chime) { on -> change { it.copy(chime = on) } }
-    Toggle(R.string.voice_on_silent, now.onSilent) { on -> change { it.copy(onSilent = on) } }
+    Group {
+        Toggle(R.string.voice_dua, now.dua) { on -> change { it.copy(dua = on) } }
+        Toggle(R.string.voice_chime, now.chime) { on -> change { it.copy(chime = on) } }
+        Toggle(R.string.voice_on_silent, now.onSilent) { on -> change { it.copy(onSilent = on) } }
+    }
 }
 
 /** Each masjid has its own congregation times. Printed times on a sheet still win. */
@@ -244,9 +265,9 @@ private fun Jamaat(store: Store, places: List<Place>) {
     if (places.size > 1) Chips {
         places.forEach { FilterChip(it.id == place.id, onClick = { chosen = it.id }, label = { Text(it.name) }) }
     }
-    Text(stringResource(R.string.jamaat_note), fontSize = 13.sp)
+    Text(stringResource(R.string.jamaat_note), fontSize = 14.sp)
     JAMAAT_KEYS.forEach { key ->
-        val rule = place.jamaatRules[key] ?: JamaatRule.AfterAzan()
+        val rule = place.jamaatRules[key] ?: defaultRule(key)
         fun save(new: JamaatRule) = store.savePlace(place.copy(jamaatRules = place.jamaatRules + (key to new)))
         val fixed = rule is JamaatRule.Fixed
         var text by remember(place.id, key, fixed) {
@@ -257,25 +278,26 @@ private fun Jamaat(store: Store, places: List<Place>) {
         fun time(t: String) =
             parseTime(t.trim().replace('.', ':').replace(Regex("""^(\d{1,2})(\d\d)$"""), "$1:$2"), role)
 
-        Heading(if (key == "JUMUAH") R.string.prayer_jumuah else prayerNameRes(Prayer.valueOf(key), false))
-        Chips {
-            FilterChip(!fixed, onClick = { save(JamaatRule.AfterAzan()) }, label = { Text(stringResource(R.string.after_azan)) })
-            FilterChip(
-                fixed, onClick = { if (!fixed) save(JamaatRule.Fixed(if (key == "FAJR") "05:45" else "13:30")) },
-                label = { Text(stringResource(R.string.fixed_time)) }
+        Group {
+            Heading(if (key == "JUMUAH") R.string.prayer_jumuah else prayerNameRes(Prayer.valueOf(key), false))
+            Chips {
+                FilterChip(!fixed, onClick = { save(defaultRule(key)) }, label = { Text(stringResource(R.string.after_azan), fontSize = 16.sp) })
+                FilterChip(
+                    fixed, onClick = { if (!fixed) save(JamaatRule.Fixed(if (key == "FAJR") "05:45" else "13:30")) },
+                    label = { Text(stringResource(R.string.fixed_time), fontSize = 16.sp) }
+                )
+            }
+            OutlinedTextField(
+                text,
+                { typed ->
+                    text = typed
+                    if (fixed) time(typed)?.takeIf { typed.trim().length >= 3 }?.let { save(JamaatRule.Fixed(it.toString())) }
+                    else typed.toIntOrNull()?.takeIf { it in 1..60 }?.let { save(JamaatRule.AfterAzan(it)) }
+                },
+                Modifier.fillMaxWidth(), singleLine = true,
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                suffix = { Text(if (fixed) time(text)?.toString().orEmpty() else stringResource(R.string.minutes_unit)) }
             )
         }
-        OutlinedTextField(
-            text,
-            { typed ->
-                text = typed
-                if (fixed) time(typed)?.takeIf { typed.trim().length >= 3 }?.let { save(JamaatRule.Fixed(it.toString())) }
-                else typed.toIntOrNull()?.takeIf { it in 1..60 }?.let { save(JamaatRule.AfterAzan(it)) }
-            },
-            Modifier.fillMaxWidth(), singleLine = true,
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-            suffix = { Text(if (fixed) time(text)?.toString().orEmpty() else stringResource(R.string.minutes_unit)) }
-        )
-        Spacer(Modifier.height(4.dp))
     }
 }

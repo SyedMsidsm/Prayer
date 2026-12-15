@@ -17,6 +17,9 @@ sealed interface JamaatRule {
     @Serializable data class Fixed(val time: String) : JamaatRule
 }
 
+/** What jamaat follows the azan by until the masjid's own rule is set. */
+fun defaultRule(key: String): JamaatRule = JamaatRule.AfterAzan(when (key) { "FAJR" -> 20; "MAGHRIB" -> 5; else -> 15 })
+
 @Serializable
 data class Place(
     val id: String,

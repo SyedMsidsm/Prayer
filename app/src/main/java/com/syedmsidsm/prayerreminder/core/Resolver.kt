@@ -51,7 +51,7 @@ private fun schedule(date: LocalDate, place: Place, day: Day, source: ScheduleSo
         if (prayer == Prayer.SUNRISE) continue
         val jumuah = friday && prayer == Prayer.DHUHR
         val printed = (if (jumuah) day.extras["jumuah"] else null) ?: day.jamaat[prayer]
-        val rule = place.jamaatRules[if (jumuah) "JUMUAH" else prayer.name] ?: JamaatRule.AfterAzan()
+        val rule = place.jamaatRules[if (jumuah) "JUMUAH" else prayer.name] ?: defaultRule(if (jumuah) "JUMUAH" else prayer.name)
         jamaat[prayer] = when {
             printed != null -> LocalTime.parse(printed)
             rule is JamaatRule.AfterAzan -> time.plusMinutes(rule.minutes.coerceIn(1, 60).toLong())
