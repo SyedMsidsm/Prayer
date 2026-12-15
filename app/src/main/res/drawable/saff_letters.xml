@@ -1,0 +1,19 @@
+<!-- Generated from design/saff/kit. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="221dp" android:height="101dp"
+    android:viewportWidth="221" android:viewportHeight="101">
+    <group android:translateX="-17.5" android:translateY="-88">
+        <path android:fillColor="#F4F5F9"
+            android:pathData="M22.25 150 A33.75 33.75 0 0 0 56 183.75 L56 168.25 A18.25 18.25 0 0 1 37.75 150 Z"/>
+        <path android:fillColor="#F4F5F9"
+            android:pathData="M22.25 150a7.75 7.75 0 1 0 15.5 0a7.75 7.75 0 1 0 -15.5 0Z"/>
+        <path android:fillColor="#F4F5F9"
+            android:pathData="M55.5 168.25h134.5v15.5h-134.5Z"/>
+        <path android:fillColor="#F4F5F9" android:fillType="evenOdd"
+            android:pathData="M173.0 130.25 H207.0 A26.75 26.75 0 0 1 233.75 157.0 V157.0 A26.75 26.75 0 0 1 207.0 183.75 H173.0 A26.75 26.75 0 0 1 146.25 157.0 V157.0 A26.75 26.75 0 0 1 173.0 130.25 Z M173.0 145.75 H207.0 A11.25 11.25 0 0 1 218.25 157.0 V157.0 A11.25 11.25 0 0 1 207.0 168.25 H173.0 A11.25 11.25 0 0 1 161.75 157.0 V157.0 A11.25 11.25 0 0 1 173.0 145.75 Z"/>
+        <path android:fillColor="#F4F5F9"
+            android:pathData="M131 148.25h0a7.75 7.75 0 0 1 7.75 7.75v20a7.75 7.75 0 0 1 -7.75 7.75h0a7.75 7.75 0 0 1 -7.75 -7.75v-20a7.75 7.75 0 0 1 7.75 -7.75Z"/>
+        <path android:fillColor="#F4F5F9" android:fillType="evenOdd"
+            android:pathData="M58.25 156 A27.75 27.75 0 1 0 113.75 156 A27.75 27.75 0 1 0 58.25 156 Z M73.75 156 A12.25 12.25 0 1 0 98.25 156 A12.25 12.25 0 1 0 73.75 156 Z"/>
+    </group>
+</vector>

@@ -1,0 +1,37 @@
+{
+  "brand": "Saff",
+  "tagline": "Prayer & jamaat times from your own masjid",
+  "brief": "A prayer-times app that runs on your own masjid's printed timetable, with azan and jamaat reminders and widgets, for any town. Saff (صف) is the row worshippers stand in for jamaat.",
+  "adjectives": ["calm", "dependable", "together", "rooted"],
+  "criteria": "Success: reads as the name صف; no crescent, dome or lantern clichés; recognisable at 24 px; works in one colour as a notification icon.",
+  "industry": "consumer-app",
+  "mockups": ["app-icon", "social", "sticker", "business-card", "website", "tshirt"],
+  "nav": ["Timetables", "Reminders", "Download"],
+  "brand_color": "#23306B",
+  "tile_color": "#23306B",
+  "greyscale": false,
+  "final": true,
+  "deck_title": "Saff identity",
+  "designer": "Saff",
+  "concepts": [
+    {
+      "name": "صف — the row",
+      "symbol": "saff-symbol-indigo.svg",
+      "lockup": "saff-horizontal.svg",
+      "stacked": "saff-stacked.svg",
+      "symbol_on_tile": "saff-symbol-on-tile.svg",
+      "stacked_on_tile": "saff-stacked-reversed.svg",
+      "lockup_on_dark": "saff-horizontal-reversed.svg",
+      "stacked_on_dark": "saff-stacked-reversed.svg",
+      "symbol_on_dark": "saff-symbol-on-tile.svg",
+      "idea": "The Arabic word صف drawn as calm monoline geometry on one level line, like a straight row; the dot of ف, in Dawn, is the only accent.",
+      "rationale": [
+        "Arabic and Urdu users read the name itself; no category clichés",
+        "One straight baseline: calm, level, dependable",
+        "The Dawn dot doubles as the sun and the next prayer, and can animate"
+      ]
+    }
+  ],
+  "recommendation": "Indigo (the sky before Fajr and after Isha) with a single Dawn accent sets Saff apart from the green, gold and teal of other prayer apps.",
+  "next_steps": ["Approve the logo kit", "Design the app screens, widgets and notifications from these tokens", "Write the build plan"]
+}

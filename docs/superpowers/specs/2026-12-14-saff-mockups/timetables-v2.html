@@ -1,0 +1,132 @@
+<style>
+  .phones{display:flex;gap:28px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+  .pwrap{display:flex;flex-direction:column;align-items:center;gap:12px;padding:12px}
+  .pwrap h3{margin:0;font-size:16px}
+  .pwrap p{margin:0;max-width:300px;font-size:13px;line-height:1.45;opacity:.8;text-align:center}
+  .phone{width:300px;height:640px;border-radius:38px;border:9px solid #16161a;overflow:hidden;position:relative;background:#F4F5F9;color:#161B33;
+         font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;box-shadow:0 18px 40px rgba(0,0,0,.18)}
+  .sb{display:flex;justify-content:space-between;font-size:11px;padding:10px 20px 0;opacity:.7}
+  .ttl{padding:16px 20px 4px;font-size:22px;font-weight:800}
+  .hint{padding:0 20px;font-size:12px;color:#5B6280}
+  .sec{padding:14px 20px 6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:#5B6280}
+  .card{margin:0 16px 10px;background:#fff;border-radius:18px;padding:13px 15px;border:2px solid transparent}
+  .card.main{border-color:#23306B}
+  .ct{display:flex;align-items:center;gap:8px}
+  .ct b{font-size:14.5px}
+  .role{font-size:10px;font-weight:700;padding:3px 8px;border-radius:999px;margin-left:auto}
+  .r-main{background:#23306B;color:#F4F5F9}
+  .r-2{background:#F6E7D6;color:#A65A14}
+  .r-none{background:#E7E9F3;color:#5B6280}
+  .src{font-size:10px;color:#5B6280;font-weight:600}
+  .meta{margin-top:5px;font-size:11.5px;color:#5B6280;line-height:1.5}
+  .meta .g{color:#1F7A4D;font-weight:600}
+  .sw{display:flex;align-items:center;justify-content:space-between;margin-top:9px;padding-top:9px;border-top:1px solid #ECEEF4;font-size:12px}
+  .tg{width:34px;height:19px;border-radius:999px;background:#23306B;position:relative;flex:none}
+  .tg:after{content:"";position:absolute;right:3px;top:3px;width:13px;height:13px;border-radius:50%;background:#F2A65A}
+  .tg.off{background:#D5D8E5}.tg.off:after{right:auto;left:3px;background:#fff}
+  .add{margin:4px 16px 0;border:2px dashed #C9CEE6;border-radius:18px;padding:12px;text-align:center;font-weight:700;color:#23306B;font-size:13.5px}
+  .nav{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:space-around;padding:12px 0 16px;font-size:10.5px;background:#fff;border-top:1px solid #ECEEF4;color:#5B6280}
+  .nav b{color:#23306B}
+  .nav i{display:block;width:20px;height:3px;border-radius:2px;margin:0 auto 6px;background:currentColor;opacity:.5}
+  .nav b i{opacity:1}
+  /* home */
+  .mk{width:44px;height:22px;color:#23306B}.mk .dot{fill:#23306B}
+  .hdr{display:flex;align-items:center;justify-content:space-between;padding:14px 20px 0}
+  .pill{font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px;background:#E7E9F3;color:#23306B;display:flex;gap:6px;align-items:center}
+  .ok{width:6px;height:6px;border-radius:50%;background:#2E9E6A}
+  .date{padding:12px 20px 0;font-size:12.5px;color:#5B6280}.date b{color:#161B33;font-size:15px;display:block;margin-bottom:2px}
+  .label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:#5B6280}
+  .heroA{padding:16px 20px 0}
+  .heroA .nm{font-size:26px;font-weight:800;margin:2px 0 0}
+  .heroA .tm{font-size:50px;font-weight:800;letter-spacing:-.02em;line-height:1;color:#23306B}
+  .heroA .sub{margin-top:6px;font-size:13px;color:#5B6280}.heroA .sub b{color:#161B33}
+  .cd{display:inline-block;margin-top:10px;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;background:#23306B;color:#F4F5F9}
+  .cd i{font-style:normal;color:#F2A65A}
+  .row{margin:20px 20px 0;position:relative;height:88px}
+  .row .line{position:absolute;left:10px;right:10px;top:34px;height:3px;background:#23306B;border-radius:2px}
+  .row .stop{position:absolute;top:0;width:52px;margin-left:-26px;text-align:center;font-size:10.5px;color:#5B6280}
+  .row .stop .d{width:12px;height:12px;border-radius:50%;margin:29px auto 8px;background:#23306B;border:2px solid #F4F5F9;box-sizing:content-box}
+  .row .stop.past{opacity:.55}
+  .row .stop.fut .d{background:#F4F5F9;border:3px solid #23306B;width:8px;height:8px}
+  .row .stop.next{color:#161B33;font-weight:700}
+  .row .stop.next .d{width:16px;height:16px;margin:4px auto 0;background:#F2A65A;border:0}
+  .row .stop.next .d + .stem{width:3px;height:14px;background:#23306B;margin:2px auto 8px;border-radius:2px}
+  .row .stop b{display:block;font-size:11.5px;color:#161B33}
+  .second{margin:14px 16px 0;background:#fff;border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:10px}
+  .second .flag{width:8px;height:8px;border-radius:50%;background:#A65A14;flex:none}
+  .second .t{font-size:12.5px;line-height:1.35}.second .t b{font-size:13px}
+  .second .t span{color:#5B6280;font-size:11.5px}
+  .second .r{margin-left:auto;text-align:right;font-size:11.5px;color:#5B6280}.second .r b{display:block;font-size:15px;color:#161B33}
+</style>
+
+<h2>Main place + second place</h2>
+<p class="subtitle">Left: Timetables, where you choose a main place and, optionally, a second one. Right: how the second place shows on the home screen.</p>
+
+<div class="phones">
+
+  <div class="pwrap">
+    <div class="phone">
+      <div class="sb"><span>2:35</span><span>●●● 100%</span></div>
+      <div class="ttl">Timetables</div>
+      <div class="hint">Your main place drives reminders and widgets. A second place is shown alongside.</div>
+
+      <div class="sec">Your places</div>
+      <div class="card main">
+        <div class="ct"><b>Bhatkal</b><span class="src">· Official</span><span class="role r-main">Main</span></div>
+        <div class="meta">Shawwal 1447 · until 18 April · <span class="g">● Up to date</span></div>
+        <div class="sw"><span>Get new months automatically</span><span class="tg"></span></div>
+      </div>
+      <div class="card">
+        <div class="ct"><b>Dubai · Al Barsha</b><span class="src">· Mine</span><span class="role r-2">Second</span></div>
+        <div class="meta">March 2026 · until 31 March · Dubai time</div>
+        <div class="sw"><span>Azan reminders for Dubai</span><span class="tg off"></span></div>
+      </div>
+
+      <div class="sec">Other timetables</div>
+      <div class="card">
+        <div class="ct"><b>Mangalore · Jamia masjid</b><span class="src">· Mine</span><span class="role r-none">Not shown</span></div>
+        <div class="meta">Feb 2026 · ended 28 Feb</div>
+      </div>
+
+      <div class="add">+ Add a timetable</div>
+      <div class="nav"><span><i></i>Today</span><b><i></i>Timetables</b><span><i></i>Settings</span></div>
+    </div>
+    <h3>Timetables</h3>
+    <p>Tap a place's label to make it Main, Second, or not shown. The second place can have azan-only reminders, off by default. Old timetables are kept below.</p>
+  </div>
+
+  <div class="pwrap">
+    <div class="phone">
+      <div class="sb"><span>2:35</span><span>●●● 100%</span></div>
+      <div class="hdr">
+        <svg class="mk" viewBox="16 88 224 102"><g fill="currentColor"><path d="M21.5 150 A34.5 34.5 0 0 0 56 184.5 L56 167.5 A17.5 17.5 0 0 1 38.5 150 Z"/><circle cx="30" cy="150" r="8.5"/><rect x="55.5" y="167.5" width="134.5" height="17"/><path fill-rule="evenodd" d="M173.0 129.5 H207.0 A27.5 27.5 0 0 1 234.5 157.0 V157.0 A27.5 27.5 0 0 1 207.0 184.5 H173.0 A27.5 27.5 0 0 1 145.5 157.0 V157.0 A27.5 27.5 0 0 1 173.0 129.5 Z M173.0 146.5 H207.0 A10.5 10.5 0 0 1 217.5 157.0 V157.0 A10.5 10.5 0 0 1 207.0 167.5 H173.0 A10.5 10.5 0 0 1 162.5 157.0 V157.0 A10.5 10.5 0 0 1 173.0 146.5 Z"/><rect x="122.5" y="147.5" width="17" height="37" rx="8.5"/><path fill-rule="evenodd" d="M57.5 156 A28.5 28.5 0 1 0 114.5 156 A28.5 28.5 0 1 0 57.5 156 Z M74.5 156 A11.5 11.5 0 1 0 97.5 156 A11.5 11.5 0 1 0 74.5 156 Z"/><circle cx="86" cy="104" r="12" class="dot"/></g></svg>
+        <span class="pill"><span class="ok"></span>Bhatkal · official</span>
+      </div>
+      <div class="date"><b>Tuesday, 24 March</b>5 Shawwal 1447</div>
+      <div class="heroA">
+        <div class="label">Next prayer</div>
+        <div class="nm">Asr</div>
+        <div class="tm">3:59<span style="font-size:20px"> PM</span></div>
+        <div class="sub">Jamaat <b>4:14 PM</b></div>
+        <span class="cd">Azan in <i>1 h 24 m</i></span>
+      </div>
+      <div class="row">
+        <div class="line"></div>
+        <div class="stop past" style="left:10px"><div class="d"></div>Fajr<b>5:18</b></div>
+        <div class="stop past" style="left:27%"><div class="d"></div>Dhuhr<b>12:44</b></div>
+        <div class="stop next" style="left:50%"><div class="d"></div><div class="stem"></div>Asr<b>3:59</b></div>
+        <div class="stop fut" style="left:73%"><div class="d"></div>Maghrib<b>6:46</b></div>
+        <div class="stop fut" style="left:calc(100% - 10px)"><div class="d"></div>Isha<b>7:50</b></div>
+      </div>
+      <div class="second">
+        <span class="flag"></span>
+        <div class="t"><b>Dubai · Asr</b><br><span>Dubai time now 1:05 PM</span></div>
+        <div class="r"><b>3:52 PM</b>in 2 h 47 m</div>
+      </div>
+      <div class="nav"><b><i></i>Today</b><span><i></i>Timetables</span><span><i></i>Settings</span></div>
+    </div>
+    <h3>Home with a second place</h3>
+    <p>The main place stays in charge of the screen. The second place is one quiet line: its next prayer in its own local time, and how long until it. Tap it to see Dubai's full day.</p>
+  </div>
+
+</div>

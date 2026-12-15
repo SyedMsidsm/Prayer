@@ -1,0 +1,9 @@
+<!-- Generated from design/saff/kit. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="221dp" android:height="101dp"
+    android:viewportWidth="221" android:viewportHeight="101">
+    <group android:translateX="-17.5" android:translateY="-88">
+        <path android:fillColor="#F2A65A"
+            android:pathData="M74 104a12 12 0 1 0 24 0a12 12 0 1 0 -24 0Z"/>
+    </group>
+</vector>

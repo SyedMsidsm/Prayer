@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="1034" viewBox="0 0 1600 1034"><defs><filter id="grey"><feColorMatrix type="saturate" values="0"/></filter></defs><rect width="1600" height="1034" fill="#f7f7f4"/><text x="60" y="78" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="40" font-weight="700" fill="#161616">Logo concepts</text><text x="60" y="116" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="20" fill="#6b6b6b">Concepts for review — pick a direction (or tell me what you like in each).</text><rect x="60" y="150" width="474.667" height="824" rx="18" fill="#fff" stroke="#161616" stroke-width="2"/><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="90" y="190" width="414.667" height="300" preserveAspectRatio="xMidYMid meet"><g transform="translate(128,130) scale(1.12) translate(-128,-128) translate(0,-10)">
+  <g fill="none" stroke="#000" stroke-width="17" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M30 150 A26 26 0 0 0 56 176 L178 176"/>
+    <rect x="154" y="138" width="72" height="38" rx="19"/>
+    <path d="M131 176 L131 156"/>
+    <circle cx="86" cy="156" r="20"/>
+  </g>
+  <circle cx="86" cy="104" r="12"/>
+</g></svg>
+</g><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 256" x="90" y="514" width="414.667" height="170" preserveAspectRatio="xMidYMid meet"><g transform="translate(4,22) scale(0.9)"><g transform="translate(0,-10)">  <g fill="none" stroke="#000" stroke-width="17" stroke-linecap="round" stroke-linejoin="round">    <path d="M30 150 A26 26 0 0 0 56 176 L178 176"/>    <rect x="154" y="138" width="72" height="38" rx="19"/>    <path d="M131 176 L131 156"/>    <circle cx="86" cy="156" r="20"/>  </g>  <circle cx="86" cy="104" r="12"/></g></g><g transform="translate(250,-4)"><g fill="none" stroke="#000" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M64 108 C60 102 56 100 50 100 C41 100 35 106 35 115 C35 124 43 127 50 129 C58 131 65 135 65 145 C65 154 59 160 50 160 C44 160 39 157 35 152"/>
+    <circle cx="111" cy="130" r="27"/>
+    <path d="M138 104 L138 160"/>
+    <path d="M174 160 L174 88 A22 22 0 0 1 196 66 L202 66"/>
+    <path d="M222 160 L222 88 A22 22 0 0 1 244 66 L250 66"/>
+    <path d="M158 102 L250 102"/>
+  </g></g></svg>
+</g><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="90" y="710" width="64" height="64" preserveAspectRatio="xMidYMid meet"><g transform="translate(128,130) scale(1.12) translate(-128,-128) translate(0,-10)">
+  <g fill="none" stroke="#000" stroke-width="17" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M30 150 A26 26 0 0 0 56 176 L178 176"/>
+    <rect x="154" y="138" width="72" height="38" rx="19"/>
+    <path d="M131 176 L131 156"/>
+    <circle cx="86" cy="156" r="20"/>
+  </g>
+  <circle cx="86" cy="104" r="12"/>
+</g></svg>
+</g><text x="122" y="794" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">64px</text><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="180" y="742" width="32" height="32" preserveAspectRatio="xMidYMid meet"><g transform="translate(128,130) scale(1.12) translate(-128,-128) translate(0,-10)">
+  <g fill="none" stroke="#000" stroke-width="17" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M30 150 A26 26 0 0 0 56 176 L178 176"/>
+    <rect x="154" y="138" width="72" height="38" rx="19"/>
+    <path d="M131 176 L131 156"/>
+    <circle cx="86" cy="156" r="20"/>
+  </g>
+  <circle cx="86" cy="104" r="12"/>
+</g></svg>
+</g><text x="196" y="794" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">32px</text><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="238" y="758" width="16" height="16" preserveAspectRatio="xMidYMid meet"><g transform="translate(128,130) scale(1.12) translate(-128,-128) translate(0,-10)">
+  <g fill="none" stroke="#000" stroke-width="17" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M30 150 A26 26 0 0 0 56 176 L178 176"/>
+    <rect x="154" y="138" width="72" height="38" rx="19"/>
+    <path d="M131 176 L131 156"/>
+    <circle cx="86" cy="156" r="20"/>
+  </g>
+  <circle cx="86" cy="104" r="12"/>
+</g></svg>
+</g><text x="246" y="794" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">16px</text><text x="90.0" y="830" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#161616">A · صف letterform</text><text x="90.0" y="858" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#161616" letter-spacing="1.5">RECOMMENDED</text><text x="90.0" y="892" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">The Arabic word itself, drawn on one level</text><text x="90.0" y="918" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">line; the ف dot is the only accent.</text><rect x="562.667" y="150" width="474.667" height="824" rx="18" fill="#fff" stroke="#e4e4e0" stroke-width="1"/><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="592.667" y="190" width="414.667" height="300" preserveAspectRatio="xMidYMid meet"><g transform="translate(-2,0)">
+  <path d="M164 72 L72 72 A28 28 0 0 0 72 128 L184 128 A28 28 0 0 1 184 184 L72 184" fill="none" stroke="#000" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="204" cy="72" r="12"/>
+</g></svg>
+</g><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 256" x="592.667" y="514" width="414.667" height="170" preserveAspectRatio="xMidYMid meet"><g transform="translate(8,28) scale(0.78)"><g transform="translate(-8,0)">  <path d="M164 72 L72 72 A28 28 0 0 0 72 128 L184 128 A28 28 0 0 1 184 184 L72 184" fill="none" stroke="#000" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>  <circle cx="204" cy="72" r="12"/></g></g><g transform="translate(240,-4)"><g fill="none" stroke="#000" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M64 108 C60 102 56 100 50 100 C41 100 35 106 35 115 C35 124 43 127 50 129 C58 131 65 135 65 145 C65 154 59 160 50 160 C44 160 39 157 35 152"/>
+    <circle cx="111" cy="130" r="27"/>
+    <path d="M138 104 L138 160"/>
+    <path d="M174 160 L174 88 A22 22 0 0 1 196 66 L202 66"/>
+    <path d="M222 160 L222 88 A22 22 0 0 1 244 66 L250 66"/>
+    <path d="M158 102 L250 102"/>
+  </g></g></svg>
+</g><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="592.667" y="710" width="64" height="64" preserveAspectRatio="xMidYMid meet"><g transform="translate(-2,0)">
+  <path d="M164 72 L72 72 A28 28 0 0 0 72 128 L184 128 A28 28 0 0 1 184 184 L72 184" fill="none" stroke="#000" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="204" cy="72" r="12"/>
+</g></svg>
+</g><text x="624.667" y="794" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">64px</text><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="682.667" y="742" width="32" height="32" preserveAspectRatio="xMidYMid meet"><g transform="translate(-2,0)">
+  <path d="M164 72 L72 72 A28 28 0 0 0 72 128 L184 128 A28 28 0 0 1 184 184 L72 184" fill="none" stroke="#000" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="204" cy="72" r="12"/>
+</g></svg>
+</g><text x="698.667" y="794" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">32px</text><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="740.667" y="758" width="16" height="16" preserveAspectRatio="xMidYMid meet"><g transform="translate(-2,0)">
+  <path d="M164 72 L72 72 A28 28 0 0 0 72 128 L184 128 A28 28 0 0 1 184 184 L72 184" fill="none" stroke="#000" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="204" cy="72" r="12"/>
+</g></svg>
+</g><text x="748.667" y="794" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">16px</text><text x="592.6666666666667" y="830" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#161616">B · Rows S</text><text x="592.6666666666667" y="864" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">An S drawn as three equal rows filling</text><text x="592.6666666666667" y="890" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">front to back, with one dot leading.</text><rect x="1065.33" y="150" width="474.667" height="824" rx="18" fill="#fff" stroke="#e4e4e0" stroke-width="1"/><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="1095.33" y="190" width="414.667" height="300" preserveAspectRatio="xMidYMid meet">
+  <g fill="none" stroke="#000" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" transform="translate(-10,-6)">
+    <path d="M100 200 L100 92 A30 30 0 0 1 130 62 L140 62"/>
+    <path d="M166 200 L166 92 A30 30 0 0 1 196 62 L206 62"/>
+    <path d="M70 112 L206 112"/>
+  </g>
+</svg>
+</g><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 256" x="1095.33" y="514" width="414.667" height="170" preserveAspectRatio="xMidYMid meet"><g transform="translate(8,28) scale(0.78)">  <g fill="none" stroke="#000" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" transform="translate(-8,6)">    <path d="M100 200 L100 92 A30 30 0 0 1 130 62 L140 62"/>    <path d="M166 200 L166 92 A30 30 0 0 1 196 62 L206 62"/>    <path d="M70 112 L206 112"/>  </g></g><g transform="translate(240,-4)"><g fill="none" stroke="#000" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M64 108 C60 102 56 100 50 100 C41 100 35 106 35 115 C35 124 43 127 50 129 C58 131 65 135 65 145 C65 154 59 160 50 160 C44 160 39 157 35 152"/>
+    <circle cx="111" cy="130" r="27"/>
+    <path d="M138 104 L138 160"/>
+    <path d="M174 160 L174 88 A22 22 0 0 1 196 66 L202 66"/>
+    <path d="M222 160 L222 88 A22 22 0 0 1 244 66 L250 66"/>
+    <path d="M158 102 L250 102"/>
+  </g></g></svg>
+</g><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="1095.33" y="710" width="64" height="64" preserveAspectRatio="xMidYMid meet">
+  <g fill="none" stroke="#000" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" transform="translate(-10,-6)">
+    <path d="M100 200 L100 92 A30 30 0 0 1 130 62 L140 62"/>
+    <path d="M166 200 L166 92 A30 30 0 0 1 196 62 L206 62"/>
+    <path d="M70 112 L206 112"/>
+  </g>
+</svg>
+</g><text x="1127.33" y="794" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">64px</text><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="1185.33" y="742" width="32" height="32" preserveAspectRatio="xMidYMid meet">
+  <g fill="none" stroke="#000" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" transform="translate(-10,-6)">
+    <path d="M100 200 L100 92 A30 30 0 0 1 130 62 L140 62"/>
+    <path d="M166 200 L166 92 A30 30 0 0 1 196 62 L206 62"/>
+    <path d="M70 112 L206 112"/>
+  </g>
+</svg>
+</g><text x="1201.33" y="794" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">32px</text><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="1243.33" y="758" width="16" height="16" preserveAspectRatio="xMidYMid meet">
+  <g fill="none" stroke="#000" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" transform="translate(-10,-6)">
+    <path d="M100 200 L100 92 A30 30 0 0 1 130 62 L140 62"/>
+    <path d="M166 200 L166 92 A30 30 0 0 1 196 62 L206 62"/>
+    <path d="M70 112 L206 112"/>
+  </g>
+</svg>
+</g><text x="1251.33" y="794" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">16px</text><text x="1095.3333333333335" y="830" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#161616">C · Shoulder-to-shoulder ff</text><text x="1095.3333333333335" y="864" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">In &#x27;saff&#x27; the two f&#x27;s stand side by side</text><text x="1095.3333333333335" y="890" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">and share one unbroken bar.</text></svg>
