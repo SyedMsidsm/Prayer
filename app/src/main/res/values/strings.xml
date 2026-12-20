@@ -203,4 +203,6 @@
     <string name="update_failed">Couldn’t update. Try again later.</string>
     <string name="update_now">Update now</string>
     <string name="later">Later</string>
+    <string name="azan">Azan</string>
+    <string name="widget_est">est.</string>
 </resources>

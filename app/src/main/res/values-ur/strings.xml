@@ -203,4 +203,6 @@
     <string name="update_failed">اپڈیٹ نہیں ہو سکا۔ بعد میں کوشش کریں۔</string>
     <string name="update_now">ابھی اپڈیٹ کریں</string>
     <string name="later">بعد میں</string>
+    <string name="azan">اذان</string>
+    <string name="widget_est">اندازاً</string>
 </resources>

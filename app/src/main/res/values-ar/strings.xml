@@ -211,4 +211,6 @@
     <string name="update_failed">تعذّر التحديث. حاول لاحقًا.</string>
     <string name="update_now">حدّث الآن</string>
     <string name="later">لاحقًا</string>
+    <string name="azan">الأذان</string>
+    <string name="widget_est">تقديري</string>
 </resources>

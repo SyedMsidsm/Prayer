@@ -1,6 +1,7 @@
 package com.syedmsidsm.prayerreminder.ui.home
 
 import com.syedmsidsm.prayerreminder.core.DaySchedule
+import com.syedmsidsm.prayerreminder.core.HijriDate
 import com.syedmsidsm.prayerreminder.core.NextPrayer
 import com.syedmsidsm.prayerreminder.core.Place
 import com.syedmsidsm.prayerreminder.core.Prayer
@@ -37,7 +38,11 @@ data class HomeState(
     val banner: Banner?,
     val daysLeft: Long,
     val phoneZoneDiffers: Boolean,
-    val phase: SkyPhase
+    val phase: SkyPhase,
+    /** The Islamic date as of now: it moves on at Maghrib, ahead of the Western date until midnight. */
+    val hijri: HijriDate?,
+    val hijriApproximate: Boolean,
+    val hijriAhead: Boolean
 )
 
 /** Yesterday, today and tomorrow in the place's own calendar. */
@@ -82,12 +87,16 @@ fun homeState(now: Instant, stored: Stored, phoneZone: ZoneId): HomeState? {
         }
     }
 
+    val hijriAhead = today.at(Prayer.MAGHRIB)?.toInstant()?.let { it <= now } == true
+    val islamic = if (hijriAhead) days[2] else today
+
     return HomeState(
         place = place, today = today.date, todaySchedule = today, next = next,
         stops = all.filter { it.prayer != Prayer.SUNRISE },
         rows = all,
         second = second, banner = banner, daysLeft = daysLeft,
         phoneZoneDiffers = ZoneId.of(place.zone).rules.getOffset(now) != phoneZone.rules.getOffset(now),
-        phase = skyPhase(now, today)
+        phase = skyPhase(now, today),
+        hijri = islamic.hijri, hijriApproximate = islamic.hijriApproximate, hijriAhead = hijriAhead
     )
 }
