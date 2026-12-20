@@ -1,5 +1,6 @@
 package com.syedmsidsm.prayerreminder.ui
 
+import com.syedmsidsm.prayerreminder.core.JamaatRule
 import com.syedmsidsm.prayerreminder.core.NextPhase
 import com.syedmsidsm.prayerreminder.core.Prayer
 import com.syedmsidsm.prayerreminder.core.Role
@@ -41,6 +42,32 @@ class HomeStateTest {
         val next = state("2026-03-24T16:05").next!!
         assertEquals(NextPhase.BEFORE_JAMAAT, next.phase)
         assertEquals(at("2026-03-24T16:14"), next.target.toInstant())
+    }
+
+    @Test fun islamicDateMovesOnAtMaghrib() {
+        val before = state("2026-03-24T18:45")
+        assertFalse(before.hijriAhead)
+        val after = state("2026-03-24T18:46")
+        assertTrue(after.hijriAhead)
+        assertEquals(state("2026-03-25T12:00").hijri, after.hijri)
+        assertEquals(before.today, after.today)
+        // After midnight the two dates are in step again.
+        assertFalse(state("2026-03-25T00:00").hijriAhead)
+        assertEquals(after.hijri, state("2026-03-25T00:00").hijri)
+    }
+
+    @Test fun countdownGoesAzanThenJamaatThenNextPrayer() {
+        fun next(time: String) = state(time).next!!.let { it.prayer to it.phase }
+        assertEquals(Prayer.ASR to NextPhase.BEFORE_AZAN, next("2026-03-24T15:58"))
+        assertEquals(Prayer.ASR to NextPhase.BEFORE_JAMAAT, next("2026-03-24T15:59"))
+        assertEquals(Prayer.MAGHRIB to NextPhase.BEFORE_AZAN, next("2026-03-24T16:14"))
+    }
+
+    @Test fun fridayShowsJumuahWithItsOwnJamaat() {
+        val s = stored.copy(places = listOf(place(rules = mapOf("JUMUAH" to JamaatRule.Fixed("13:15")))))
+        val next = state("2026-03-27T12:00", s).next!!
+        assertTrue(next.isJumuah)
+        assertEquals(at("2026-03-27T13:15"), next.jamaat.toInstant())
     }
 
     @Test fun sunriseIsNotPastUntilItHappens() {

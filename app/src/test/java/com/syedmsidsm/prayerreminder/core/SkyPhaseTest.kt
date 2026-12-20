@@ -46,6 +46,10 @@ class SkyPhaseTest {
         }
     }
 
+    @Test fun widgetHighlightReads() {
+        assertTrue(contrast(HIGHLIGHT_TEXT, HIGHLIGHT_FILL) >= 4.5)
+    }
+
     private fun contrast(a: Long, b: Long): Double {
         fun lum(c: Long): Double {
             fun channel(shift: Int): Double {

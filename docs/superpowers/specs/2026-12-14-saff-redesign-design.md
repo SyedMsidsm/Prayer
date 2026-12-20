@@ -103,6 +103,11 @@ Approved mockups are in `docs/superpowers/specs/2026-12-14-saff-mockups/` (open 
 - Sizes: **Small 2×2** (next prayer, azan, jamaat, countdown, the day row as five dots along the bottom), **Wide 4×2** (next prayer left, full day right, second place underneath), **Slim 4×1** (one line). The old Large 4×4 is dropped.
 - Colours follow the sky (§5.5). The Dawn dot always marks the next prayer.
 - Main place only, plus the second-place line on Wide.
+- **Both dates:** Small and Wide have a top line, "Mon 21 Dec · 10 Rajab 1448"; Slim shows the short Islamic date, "10 Rajab". The Islamic date comes from the timetable, or is computed and marked "≈" (§6.1). It moves to the next day at Maghrib and carries a ☾ while it is ahead of the Western date.
+- **Azan and jamaat:** two equal lines, "Azan 3:59" and "Jamaat 4:14" (Wide's day list has Azan and Jamaat column headings; Slim puts both on one row). Whichever comes next gets the highlight, a Dawn pill with Ink text (Dawn text alone is under 4.5:1 on several skies).
+- **Countdown:** to the azan, then to the jamaat, then on to the next prayer. A silent alarm at jamaat time refreshes the widget even with that reminder off.
+- **Friday:** Jumu'ah replaces Dhuhr, with its own jamaat time.
+- **Estimated times:** "est." after the prayer name.
 
 ### 5.5 Sky phases (widgets and home)
 Colours change at the **timetable's prayer times** (not clock times), so they stay in step with the masjid:

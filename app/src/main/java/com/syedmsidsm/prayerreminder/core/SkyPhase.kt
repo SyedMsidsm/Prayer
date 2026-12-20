@@ -6,6 +6,10 @@ private const val INK = 0xFF161B33
 private const val INK_SOFT = 0xFF454C6B
 private const val MIST = 0xFFF4F5F9
 
+/** The widgets' highlight: a Dawn pill with Ink text, which reads on every sky (Dawn text does not). */
+const val HIGHLIGHT_FILL = 0xFFF2A65A
+const val HIGHLIGHT_TEXT = INK
+
 /** The five skies. They change at the timetable's prayer times; "before dawn" starts at midnight. */
 enum class SkyPhase(val gradient: List<Pair<Float, Long>>, val lightText: Boolean) {
     BEFORE_DAWN(listOf(0f to 0xFF151C45, 0.62f to 0xFF2B2F66, 1f to 0xFF6B4B78), true),
